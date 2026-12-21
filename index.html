@@ -17,5 +17,5 @@ function fit(){
  f.style.transform=(turn?'rotate(90deg) ':'')+'scale('+z+')'
  hint.textContent=turn?'请将手机向左横过来玩':touch?'用手指按住花枝拖动':''
 }
-fit();onresize=fit;f.onload=()=>{fit();f.style.visibility='visible';document.querySelector('main').hidden=true};f.src='play.html'
+fit();onresize=fit;f.onload=()=>{fit();f.style.visibility='visible';document.querySelector('main').hidden=true};onmessage=e=>{if(e.source===f.contentWindow&&e.data==='flowers-ready')f.onload()};f.src='game.html'
 </script>
