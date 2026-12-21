@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+ <defs>
+  <g id="loop">
+   <path fill="#fff9ec" stroke="#eed4bb" stroke-width=".8" d="M0 9 Q0 1 8 1 T16 9 V12 H0Z"/>
+   <circle cx="8" cy="5" r="1.55" fill="#debda8"/>
+   <path d="M3 6 Q8 -2 13 6" stroke="#fff" stroke-width="1.5" fill="none"/>
+  </g>
+  <g id="side">
+   <use href="#loop"/><use href="#loop" x="16"/><use href="#loop" x="32"/>
+   <path d="M8 11 H40" stroke="#fff9ec" stroke-width="3"/>
+  </g>
+ </defs>
+ <use href="#side"/><use href="#side" transform="rotate(90 24 24)"/><use href="#side" transform="rotate(180 24 24)"/><use href="#side" transform="rotate(270 24 24)"/>
+ <rect x="9" y="9" width="30" height="30" rx="5" fill="none" stroke="#fff9ec" stroke-width="4"/>
+ <rect x="11" y="11" width="26" height="26" rx="4" fill="none" stroke="#91acbf" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="2.5 3"/>
+</svg>

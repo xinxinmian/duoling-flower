@@ -1,0 +1,99 @@
+/* Stitched frames use fixed-size corners so longer translations don't stretch the embroidery. */
+:root{--thread:#74413b;--tint:none;--stitched:drop-shadow(0 3px 3px #5c281d38)}
+html[data-shop=moon]{--thread:#584165;--tint:hue-rotate(-70deg) saturate(.8)}
+html[data-shop=bay]{--thread:#35556b;--tint:hue-rotate(196deg) saturate(.68)}
+html[data-shop=velvet]{--thread:#68223c;--tint:hue-rotate(-26deg) saturate(1.22) brightness(.88)}
+html[data-shop=paris]{--thread:#823c46;--tint:hue-rotate(-9deg) saturate(.85)}
+body #title-screen .title-hero-col,body #lobby-view #speech-panel,body #top-bar #town-drawer,body .sg-callout .sg-callout-card,body #lobby-view #order-slip-card,body #studio-view #studio-order-bar,body #shell-pocket{
+ --corner:clamp(40px,5vw,82px);background:none!important;border:0!important;border-image:url(assets/menu-0.webp) 25% fill / var(--corner) / 0 round!important;
+ outline:none!important;box-shadow:none!important;backdrop-filter:none!important;filter:var(--stitched);color:var(--thread)!important
+}
+body #title-screen .title-hero-col{padding:clamp(30px,4vw,64px) clamp(24px,3vw,54px)!important;max-height:72vh!important;gap:1.7vh!important;border-radius:0}
+body #title-screen .title-logo{font:800 clamp(21px,2.65vw,52px)/1.3 "STKaiti","KaiTi",serif!important;color:var(--thread)!important;text-shadow:0 2px white;letter-spacing:.04em}
+body #title-screen .title-subtitle{font:600 clamp(11px,1.05vw,18px) system-ui;letter-spacing:.1em}
+body #title-screen .title-menu-list{gap:5px;width:100%}
+body #title-screen .title-menu-btn,body #lobby-view #speech-actions button,body #checkout footer button,body #studio-view #btn-deliver{
+ position:relative;isolation:isolate;background:none!important;box-shadow:none!important;border:none!important;outline:0;color:var(--thread)!important;
+ text-shadow:0 1px #fff9!important;font-weight:750;animation:none!important;min-height:clamp(40px,6.4vh,65px);padding:6px 10px!important;filter:none!important
+}
+body #title-screen .title-menu-btn:before,body #lobby-view #speech-actions button:before,body #checkout footer button:before,body #studio-view #btn-deliver:before{
+ content:""!important;display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+ background:url(assets/menu-1.webp) center/100% 100% no-repeat!important;pointer-events:none;z-index:-1;filter:var(--tint) drop-shadow(0 2px 1px #8a453326);border:0;opacity:1;transform:none;animation:none
+}
+body #title-screen .title-menu-btn:not(.title-menu-primary):before,body #lobby-view #speech-actions button:not(#btn-start-arrange):before{filter:saturate(.36) brightness(1.14) drop-shadow(0 2px 1px #8a453326)}
+body #title-screen .title-menu-btn:is(:hover,:focus-visible),body #speech-actions button:is(:hover,:focus-visible){transform:translateY(-2px);filter:brightness(1.05)!important}
+body #title-screen .title-menu-btn:after,body #title-screen .title-btn-ic,body #lobby-view #speech-actions .clay-ic,body #speech-panel:before,body #speech-panel:after,body #order-slip-card:before,body #order-slip-card:after{display:none!important}
+body #title-screen .title-menu-primary{font-size:clamp(15px,1.5vw,24px);letter-spacing:.16em}
+body #title-screen #btn-title-settings{min-height:32px;font-size:14px}
+body #title-screen #btn-title-settings:before{display:none!important}
+body #title-screen #btn-title-continue{display:flex;flex-direction:column;gap:1px;letter-spacing:0}
+body #title-screen #btn-title-continue.hidden{display:none!important}
+body #title-screen #title-continue-meta{font-size:10px;color:inherit}
+body #storefronts button{background:#fff5e9!important;border:2px dashed var(--swatch);box-shadow:0 3px 8px #55221044;border-radius:18px}
+body #storefronts button[aria-pressed=true]{box-shadow:0 0 0 3px #fff9ed,0 0 0 6px var(--swatch),0 6px 10px #55221055}
+body #storefronts button span{color:var(--thread)}
+body #lobby-view #speech-panel{padding:clamp(26px,3vw,50px) clamp(26px,3vw,52px)!important;overflow:auto!important;max-height:56vh;border-radius:0}
+body #speech-panel .speech-nameplate{position:static!important;transform:none!important;background:none!important;box-shadow:none!important;border:0!important;display:flex!important;justify-content:center;align-items:center;gap:10px;width:auto!important;padding:0 0 9px!important;color:var(--thread)!important}
+body #speech-panel #cust-name{font-size:clamp(18px,1.6vw,25px)!important;color:var(--thread)!important;text-shadow:none;white-space:nowrap}
+body #speech-panel :is(.speech-nameplate:before,.speech-nameplate:after,#cust-title,#speech-step-dots){display:none!important}
+body #speech-panel :is(#lobby-bond-pill,#order-progress,#speech-dialogue-stage,#ask-reveal-box){background:none!important;border:none!important;box-shadow:none!important;color:var(--thread)!important;text-shadow:none!important;padding:0!important}
+body #speech-panel #cust-dialogue{font:550 clamp(15px,1.23vw,22px)/1.7 "Microsoft YaHei",sans-serif!important;color:#593c35!important}
+body #speech-panel #speech-actions:not(.hidden){display:flex;flex-wrap:wrap;gap:4px;justify-content:center}
+body #speech-panel #speech-actions button{flex:1 0 28%;font-size:clamp(12px,1.02vw,18px);white-space:normal}
+body #speech-panel #speech-actions #btn-ask-deeper{flex-basis:42%;font-size:clamp(12px,.95vw,17px);padding-inline:16px!important}
+body #lobby-view #order-slip-card{--corner:30px;padding:15px 25px!important}
+body #order-slip-card :is(.order-slip-tag,.budget-pill,.order-style-pill){background:none!important;box-shadow:none!important;border:0!important;color:var(--thread)!important}
+body #lobby-view #order-slip-card .order-style-row{display:none}
+body .sg-callout .sg-callout-card{--corner:33px;padding:18px 23px!important}
+body .sg-callout :is(.sg-callout-badge,.sg-callout-skip){background:var(--shop-cream)!important;color:var(--thread)!important;border:0!important;box-shadow:none!important}
+body #top-bar #town-drawer{padding:25px;--corner:47px}
+body #top-bar :is(.pill,.pill-btn,#weather-pill,.coin-pill),body #app :is(#lobby-view,#studio-view) .camera-select,body #checkout .camera-select{
+ border:0!important;border-image:url(assets/menu-0.webp) 25% fill / 17px / 5px round!important;background:transparent!important;box-shadow:none!important;color:var(--thread)!important;filter:var(--stitched)!important
+}
+body #top-bar #weather-pill :is(.sep,#hud-day-title,#hud-weather-ic){display:none}
+body #top-bar #weather-pill{gap:12px!important}
+body #studio-view #studio-order-bar{--corner:30px;padding:14px 24px!important}
+@media(max-width:800px){body #speech-panel #lobby-bond-pill{display:none!important}body #title-screen .title-hero-col{padding:22px!important}}
+/* Compact controls have a single stitched seam; floral corners stay on full panels. */
+body #title-screen .title-menu-btn.title-menu-primary{background:transparent!important;color:var(--thread)!important;overflow:visible!important}
+body #title-screen .title-menu-btn.title-menu-primary:before{border-radius:0!important}
+body #title-screen .title-hero-col,body #lobby-view #speech-panel{--corner:clamp(54px,6vw,96px)}
+body #title-screen .title-hero-col{padding-block:clamp(38px,4.4vw,74px)!important}
+body #title-screen #btn-title-new,body #title-screen #btn-title-continue{height:clamp(52px,8.7vh,88px)}
+body #title-screen .title-menu-btn .title-btn-label{color:inherit!important}
+body #title-screen #btn-title-settings{letter-spacing:.14em}
+body #app #top-bar :is(.pill,.pill-btn,#weather-pill,.coin-pill),body #app #studio-view :is(#mix-menu,#vessel-peek,.camera-select,.btn-mini-soft,#btn-side-guide-tab),body #app #lobby-view .camera-select,body #checkout .camera-select,body #app #studio-view #flower-tray .fl-slot,body #app #studio-view #supply-shelf,body #app #studio-view #vessel-rail,body #app #lobby-view #order-slip-card,body .sg-callout .sg-callout-card{
+ border-image:none!important;background:linear-gradient(150deg,#fff9edbb,color-mix(in srgb,var(--shop-cream) 76%,#fff4e4)),url(assets/menu-0.webp) center/200% 200%!important;
+ border:2px solid #fff8e9!important;border-radius:15px!important;outline:1px dashed color-mix(in srgb,var(--shop-dot) 82%,#b16b54)!important;outline-offset:-5px!important;
+ box-shadow:0 2px 0 #b680604d,0 3px 9px #53281024!important;color:var(--thread)!important;filter:none!important
+}
+body #app #top-bar #weather-pill{padding-inline:15px!important}
+body #app #top-bar .bar-right,body #app #top-bar .bar-left{gap:7px}
+body #app #lobby-view #order-slip-card{padding:11px 16px!important}
+body #app #lobby-view #order-slip-card button{border:1px solid var(--shop-dot);background:#fffaf1;box-shadow:none;color:var(--thread)}
+body #app #lobby-view .speech-nameplate{gap:8px}
+body #app #speech-panel :is(#lobby-bond-pill,#order-progress){font-size:clamp(10px,.82vw,15px)!important}
+body #app #speech-panel #speech-dialogue-stage{min-height:0!important}
+body #app #speech-panel #speech-pager{justify-content:flex-end}
+body #app #speech-panel #speech-actions button{overflow:visible!important}
+body .sg-callout .sg-callout-card{padding:12px 16px!important}
+body #app #studio-view #flower-tray{gap:6px!important}
+body #app #studio-view #flower-tray .fl-slot:is(:hover,:focus-visible){outline:2px solid var(--shop-dot)!important}
+body #app #studio-view #flower-tray .fl-slot-name{color:var(--thread)!important}
+body #app #studio-view #flower-tray :is(.fl-stock,.fl-cost){background:var(--shop-cream)!important;color:var(--thread)!important}
+body #app #studio-view #btn-deliver{background:transparent!important;border:0!important;color:var(--thread)!important;overflow:visible!important}
+body #app #studio-view #btn-deliver:before{display:block!important}
+@media(max-height:610px){body #title-screen .title-hero-col{padding-block:24px!important}body #title-screen #btn-title-new,body #title-screen #btn-title-continue{height:40px}}
+body #title-screen .title-hero-col{
+ border-image:none!important;background:url(assets/menu-0.webp) center/100% 100% no-repeat!important;
+ padding-inline:clamp(34px,4vw,70px)!important;padding-block:clamp(39px,5vw,76px)!important
+}
+body #title-screen .title-logo{font-size:clamp(20px,2.45vw,48px)!important}
+body #title-screen #btn-title-settings{font-size:clamp(12px,1vw,17px)}
+body #app #studio-view #flower-tray{
+ border-image:url(assets/menu-0.webp) 25% fill / 26px / 0 round!important;
+ padding:12px 17px!important;gap:5px!important;filter:var(--stitched)
+}
+body #app #studio-view #flower-tray .fl-slot{box-shadow:none!important;border:1px solid color-mix(in srgb,var(--shop-dot) 44%,white)!important;outline-offset:-4px!important;outline-color:color-mix(in srgb,var(--shop-dot) 65%,white)!important}
+body #title-screen .title-menu-btn:focus-visible,body #speech-actions button:focus-visible{outline:2px solid var(--shop-ink)!important;outline-offset:1px}
+@media(max-width:800px),(max-height:610px){body #title-screen .title-hero-col{padding:28px!important}body #title-screen .title-logo{font-size:20px!important}}

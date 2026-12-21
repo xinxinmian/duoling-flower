@@ -1,0 +1,43 @@
+html.model-ready #title-screen:not(.hidden),html.model-ready:not([data-shop=bay]) #title-screen:not(.hidden){background:var(--shop-photo) var(--room-position)/200% 200% no-repeat!important}
+html.model-ready[data-shop=bay] #title-screen:not(.hidden){background:url(assets/bay.webp) center/100% 100% no-repeat!important}
+html.model-ready #title-screen:before{display:none!important}
+html.model-ready:is([data-view=guest],[data-view=wide]) :is(#lobby-view,#checkout){background:var(--shop-photo) var(--room-position)/200% 200% no-repeat!important}
+html.model-ready[data-shop=bay]:is([data-view=guest],[data-view=wide]) :is(#lobby-view,#checkout){background:url(assets/bay.webp) center/100% 100% no-repeat!important}
+#shop-model{position:absolute;left:53%;transform:translateX(-50%);bottom:26.5%;height:min(55vh,41vw);width:auto;z-index:2;touch-action:none;cursor:grab;filter:drop-shadow(0 4px 5px #38191640)}
+#shop-model:active{cursor:grabbing}
+[data-shop=bay] #shop-model{left:36%;bottom:37%;height:min(54vh,40vw)}
+#lobby-view #shop-model,#checkout #shop-model{pointer-events:none;z-index:1}
+[data-view=wide] :is(#lobby-view,#checkout) #shop-model{left:32%;height:min(44vh,32vw)}
+html.model-ready #title-screen>.star-code{left:69%!important;top:43%!important;width:15%!important;height:36%!important}
+html.model-ready[data-shop=bay] #title-screen>.star-code{left:49%!important;top:45%!important;width:13%!important;height:32%!important}
+#free-table .counter-side{border-radius:18px;background:var(--soft);color:var(--letter);border:1px dashed var(--seam);padding:.38em;font:inherit}
+#free-table .across{position:absolute;top:3%;left:50%;transform:translateX(-50%);height:35%;pointer-events:none}
+#free-table:has(.counter-side[data-side=guest]) .across{display:none}
+@media(max-width:740px){html.model-ready #title-screen:not(.hidden){justify-content:center!important;padding:0 0 14vh!important;align-items:center!important}html.model-ready #title-screen #shop-model{bottom:59%;height:37vh;left:50%}html.model-ready #title-screen .title-hero-col{margin-top:37vh;max-height:35vh!important}html.model-ready #title-screen>.star-code{display:none}}
+html.model-ready:is([data-view=guest],[data-view=wide]) #studio-view .bay-tank{display:none!important}
+html.model-ready #studio-view #wall-stock:not(.picking-paper){display:none!important}
+html.model-ready #studio-view #wall-stock.picking-paper{display:flex!important;left:50%!important;top:22%!important;width:auto!important;height:auto!important;transform:translate(-50%,-50%)!important;background:var(--soft);border:2px solid ivory;outline:var(--stitch);outline-offset:-5px;padding:10px 16px;z-index:40;box-shadow:var(--rim-shadow);border-radius:24px;gap:10px;pointer-events:auto}
+html.model-ready #studio-view #wall-stock.picking-paper button{display:none!important}
+html.model-ready #studio-view #wall-stock.picking-paper button:nth-child(n+6):nth-child(-n+9){display:flex!important;flex-direction:column;align-items:center;position:static;transform:none;pointer-events:auto;width:clamp(64px,8vw,120px)!important;height:auto!important;color:var(--letter);font-weight:bold;font-size:14px}
+#wall-stock.picking-paper button img{height:10vh}
+html.model-ready[data-shop=paris] #title-screen>.star-code{left:83%!important;top:43%!important;width:17%!important;height:36%!important}
+html.model-ready[data-shop=velvet] #title-screen>.star-code{left:71%!important;top:39%!important;height:39%!important}
+html.model-ready #title-screen #shop-model{z-index:3}
+
+html.model-ready[data-shop=bay] :is(#title-screen,#lobby-view,#checkout) #shop-model{bottom:35.2%}
+html.model-ready[data-shop=bay] #title-screen:not(.hidden)>.bay-edge,
+html.model-ready[data-shop=bay]:is([data-view=guest],[data-view=wide]) :is(#lobby-view,#checkout)>.bay-edge{content:"";position:absolute;inset:0;background:url(assets/guest.webp) center/100% 100% no-repeat;clip-path:polygon(0 26%,8% 27%,18% 40%,22% 53%,19% 63.1%,81% 63.1%,82% 47%,100% 45%,100% 100%,0 100%);pointer-events:none;z-index:0}
+html.model-ready[data-shop=bay] #title-screen>.star-code{z-index:2}
+html.model-ready #title-screen .title-hero-col{z-index:5}
+
+/* Rear edge measured on the empty counter art. Only paws cross this line. */
+html[data-shop=bay]{--title-counter:63.1%;--owner-size:min(52vh,37vw)}
+html[data-shop=berry]{--title-counter:69%;--owner-size:min(50vh,36vw)}
+html[data-shop=moon]{--title-counter:69%;--owner-size:min(48vh,34vw)}
+html[data-shop=velvet]{--title-counter:63.9%;--owner-size:min(45vh,32vw)}
+html[data-shop=paris]{--title-counter:65%;--owner-size:min(45vh,32vw)}
+html.model-ready[data-shop] #title-screen #shop-model{
+ height:var(--owner-size);
+ bottom:calc(100% - var(--title-counter) - var(--owner-size) * .055);
+ filter:drop-shadow(0 2px 2px #38191630);
+}

@@ -1,0 +1,125 @@
+/* A narrow embroidered edge scales independently of the control. */
+#app, #checkout, #shell-pocket {
+ --ink:#415c71;
+ --rose:#834737;
+ --linen:repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 3px),repeating-linear-gradient(0deg,#e0ab860d 0 1px,transparent 1px 3px),linear-gradient(#fffdf6,#fff3e8);
+ --blush:linear-gradient(165deg,#ffe4da,#ffc4af);
+ --sky:linear-gradient(155deg,#e3f1fa,#c2dced);
+ --lift:drop-shadow(0 2px 1px #82524329) drop-shadow(0 3px 5px #6c45351a);
+}
+#top-bar :is(.pill,.pill-btn), #studio-view :is(#studio-order-bar,#studio-twist-card,#btn-side-guide-tab,#tool-switch,#vessel-peek,.camera-select,#mix-menu,#studio-combo-pill,#supply-shelf,#flower-cat-tabs,#btn-deliver,.btn-mini-soft,#stem-inspector,#vessel-rail),#shell-pocket, #checkout .camera-select,#lobby-view .camera-select {
+ --edge:11px;
+ color:var(--ink)!important;
+ font-family:"Microsoft YaHei UI","Microsoft YaHei",sans-serif!important;
+ background:var(--linen) padding-box!important;
+ border:1px solid transparent!important;
+ border-image:url("assets/lace.svg") 16 / var(--edge) / calc(var(--edge)*.56) round!important;
+ border-radius:9px!important;
+ box-shadow:none!important;
+ filter:var(--lift)!important;
+ text-shadow:none!important;
+}
+#top-bar :is(.pill,.pill-btn),#studio-view :is(.btn-mini-soft,#studio-combo-pill,#btn-side-guide-tab) {--edge:8px}
+#top-bar :is(.pill,.pill-btn) :is(span,strong),#studio-view :is(.sbb-stat,.sbb-label,.sbb-quote,.so-who,.twist-body,.twist-head,#twist-desc,#twist-who,#btn-deliver span,.ins-title,.studio-sub-ops span){
+ color:inherit!important;text-shadow:none!important;filter:none!important;
+}
+#top-bar :is(.pill,.pill-btn)::before,#top-bar :is(.pill,.pill-btn)::after,#studio-view :is(#btn-deliver,.btn-mini-soft,.fl-slot,#btn-side-guide-tab)::after{display:none!important}
+#top-bar #weather-pill,#studio-view :is(#tool-switch,#btn-side-guide-tab,#flower-cat-tabs,#stem-inspector,#vessel-rail),#checkout .camera-select,#lobby-view .camera-select{
+ background:var(--sky) padding-box!important;color:#304f67!important
+}
+#top-bar .coin-pill,#studio-view :is(#mix-menu,#btn-deliver,#studio-combo-pill){background:var(--blush) padding-box!important;color:var(--rose)!important}
+#top-bar .bar-left,#top-bar .bar-right{gap:12px}
+#studio-view :is(#studio-order-bar,#studio-twist-card,#shell-pocket){--edge:14px}
+#studio-view #studio-order-bar .wish-chip,#studio-view #studio-twist-card #twist-reward,#studio-view :is(#so-cnt,.sbb-status),#studio-view #bag-button,.studio-dock #supply-shelf button,#studio-view :is(#stem-inspector,#vessel-rail) button,#shell-pocket section button{
+ background:#fff9f1!important;border:1px dashed #d8b7a2!important;color:#74594a!important;border-radius:12px!important;box-shadow:none!important;text-shadow:none!important;animation:none!important;
+}
+#studio-view #studio-order-bar .wish-chip.done,#studio-view #so-cnt,#studio-view #stem-inspector button.active{background:#e1f0e9!important;border-color:#95b9a9!important;color:#385e57!important}
+#studio-view #studio-order-bar .wish-chip.need,#studio-view #studio-twist-card #twist-reward,#studio-view #bag-button,.studio-dock #supply-shelf button[aria-pressed=true],#shell-pocket section button[aria-pressed=true]{
+ background:#ffe0d4!important;border-color:#d68a7d!important;color:var(--rose)!important;
+}
+#studio-view #studio-budget-bar{border-top:1px dashed #c7d4df;color:var(--ink)}
+#studio-view #sbb-profit,#top-bar #hud-story-cnt{color:#af5647!important}
+#studio-view #sbb-meter-fill{background:#eba892!important}
+#studio-view #twist-avatar,#studio-view #so-cust-avatar{border:2px solid #ffd4c1;box-shadow:none}
+#studio-view #supply-shelf strong,#studio-view #flower-cat-tabs:before{color:var(--ink)}
+#studio-view #supply-shelf{gap:6px;padding:5px 9px}
+#studio-view #supply-shelf button small{background:#ffe0d4;color:#774236;border:1px solid #fff}
+#studio-view #flower-cat-tabs{padding:4px 7px}
+#studio-view #bag-button{padding:5px 10px}
+#studio-view #flower-tray{
+ background:transparent!important;border:none!important;box-shadow:none!important;gap:13px;padding:9px 8px;scrollbar-width:thin;
+}
+#studio-view #flower-tray .fl-slot{
+ background:var(--linen) padding-box!important;
+ border:1px solid transparent!important;border-image:url("assets/lace.svg") 16 / 12px / 6px round!important;
+ border-radius:8px!important;box-shadow:none!important;filter:var(--lift);color:var(--ink)!important;
+ text-shadow:none!important;animation:none!important;overflow:visible;
+}
+#studio-view #flower-tray .fl-slot.is-wanted{background:linear-gradient(#fff7f0,#ffdbcd) padding-box!important}
+#studio-view #flower-tray .fl-slot.is-wanted-done{background:linear-gradient(#fcfffa,#e0efe9) padding-box!important}
+#studio-view #flower-tray .fl-slot-name{color:var(--ink)!important;text-shadow:none!important;font-weight:600}
+#studio-view #flower-tray :is(.fl-stock,.fl-want-tag,.fl-cost){
+ font-size:10px!important;border:0!important;box-shadow:none!important;text-shadow:none!important;font-weight:600!important;
+ border-radius:10px!important;background:#d7e7f1!important;color:#385873!important;
+}
+#studio-view #flower-tray .fl-cost{background:#ffe5d7!important;color:var(--rose)!important}
+#studio-view #flower-tray .fl-want-tag{top:-5px;left:3px;background:#fbb8a4!important;color:#6e392f!important}
+#studio-view #flower-tray .fl-want-tag.done{background:#bcdcd1!important;color:#264f4b!important}
+#studio-view #flower-tray .fl-stock{right:4px;top:6px}
+#studio-view #btn-deliver{font-weight:700;letter-spacing:.08em}
+#studio-view .studio-sub-ops{gap:11px;margin-top:6px}
+#studio-view .studio-deliver-wrap{padding-bottom:10px}
+#studio-view :is(.camera-select,#mix-menu,#tool-switch,#vessel-peek){--edge:9px;width:116px;height:36px;text-align:center;font-size:14px;padding:5px 7px}
+#studio-view :is(#btn-deliver,#bag-button,#tool-switch,#vessel-peek,#supply-shelf button,#flower-tray .fl-slot,.studio-sub-ops button):hover,#top-bar .pill-btn:hover,#shell-pocket section button:hover{
+ background:var(--blush) padding-box!important;color:var(--rose)!important;cursor:pointer;
+}
+#studio-view button:focus-visible,#top-bar button:focus-visible{outline:2px solid #527da1;outline-offset:4px}
+@media(max-width:959px){
+ #studio-view :is(.camera-select,#mix-menu,#tool-switch,#vessel-peek){width:auto;min-width:85px;height:29px;font-size:12px;padding:4px;--edge:7px}
+ #top-bar .bar-left,#top-bar .bar-right{gap:6px}
+ #top-bar :is(.pill,.pill-btn){--edge:6px}
+ #studio-view #supply-shelf{gap:3px;padding:3px}
+ #studio-view #flower-tray{gap:10px}
+ #studio-view #flower-tray .fl-slot{border-image-width:9px!important;border-image-outset:4px!important}
+ #studio-view #flower-tray .fl-stock{top:8px}
+ #studio-view #flower-tray .fl-want-tag{font-size:9px!important}
+ #studio-view .studio-deliver-wrap{padding-bottom:0}
+ #studio-view .studio-sub-ops{margin-top:0}
+ #studio-view #studio-order-bar,#studio-view #studio-twist-card{--edge:9px}
+}
+#studio-view #btn-deliver .clay-ic,#top-bar #weather-pill .clay-ic[data-icon=star]{background:url(assets/daisy-stitch.svg) center/contain no-repeat!important;width:23px;height:23px;display:inline-block;flex-shrink:0}
+#studio-view #btn-deliver .clay-ic svg,#top-bar #weather-pill .clay-ic[data-icon=star] svg{visibility:hidden}
+#studio-view #studio-twist-card{right:24px}
+#studio-view #btn-side-guide-tab{border-image:none!important;border:1px dashed #96b4cb!important;border-radius:0 14px 14px 0!important}
+#top-bar .icon-btn,#studio-view .btn-mini-soft{border-image:none!important;border:1px dashed #a4bacc!important;box-shadow:0 0 0 2px #fffaf1!important;border-radius:12px!important}
+#studio-view #flower-tray .fl-cost{bottom:26px!important}
+#studio-view #flower-tray .fl-slot-name{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:12px}
+#studio-view #flower-tray .fl-slot img{position:absolute;top:7px;left:50%;transform:translateX(-50%);height:calc(100% - 30px)!important;object-fit:contain;pointer-events:none}
+#studio-view #flower-tray .fl-want-tag{left:2px;top:2px;z-index:2}
+#studio-view #flower-tray .fl-slot{border-image-width:10px!important;border-image-outset:5px!important}
+@media(min-width:960px){
+ #studio-view :is(.camera-select,#mix-menu,#tool-switch,#vessel-peek){height:33px;right:26px}
+ #studio-view #btn-side-guide-tab{width:31px;font-size:11px}
+ html[data-view=guest] body #studio-view #studio-order-bar{left:4%!important;width:25.5%!important;top:8.5%!important;--edge:12px}
+ #studio-view #flower-tray{gap:17px}
+ #studio-view .studio-sub-ops{gap:10px}
+ #studio-view #btn-deliver{min-height:44px}
+}
+@media(max-width:959px){
+ #top-bar .bar-left,#top-bar .bar-right{gap:8px}
+ #studio-view #flower-tray .fl-slot-name{font-size:10px}
+ #studio-view #flower-tray .fl-stock{right:2px;font-size:9px!important;padding:1px 3px}
+ #studio-view #flower-tray .fl-want-tag{left:0;top:-4px}
+ #studio-view #flower-tray .fl-cost{left:2px!important;bottom:21px!important}
+ #studio-view #studio-order-bar .so-cust-badge{display:none}
+ #studio-view #studio-order-bar .so-top-row{flex-wrap:nowrap}
+ #studio-view #studio-order-bar .so-cnt{display:none}
+ #studio-view #studio-order-bar .so-checklist{flex:1 1 100%;max-width:100%;gap:2px}
+ #studio-view #studio-order-bar .wish-chip{padding:2px 4px}
+ #studio-view #studio-order-bar .sbb-status{display:none}
+ #studio-view .supply-row{gap:8px}
+ #studio-view #flower-cat-tabs{padding:2px 5px;--edge:7px}
+ #studio-view #supply-shelf{--edge:7px}
+ #studio-view #btn-deliver{--edge:8px}
+ #studio-view #studio-twist-card{margin-right:4px}
+}

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>多灵球的花店</title>
+<meta name="description" content="挑一间毛绒花店，给喜欢的人扎一束花。手机横屏，按住拖动即可。">
+<style>
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#f5ddc8;color:#743d34;font: bold 18px system-ui}
+body{display:grid;place-content:center;text-align:center}iframe{position:absolute;border:0;transform-origin:0 0;visibility:hidden;background:#fff4e8}p{font-size:15px;font-weight:400}
+</style>
+<body><main>多灵球的花店<p>正在布置花台…</p><p id="hint"></p></main><iframe title="多灵球的花店" allow="fullscreen; xr-spatial-tracking"></iframe>
+<script>
+const f=document.querySelector('iframe'),touch=navigator.maxTouchPoints>0
+function fit(){
+ const turn=innerWidth<innerHeight&&innerWidth<900
+ const w=turn?innerHeight:innerWidth,h=turn?innerWidth:innerHeight
+ let z=Math.min(1,w/1060,h/620)
+ let W=Math.min(w/z,h/z*1.94),H=h/z
+ f.style.width=W+'px';f.style.height=H+'px'
+ f.style.left=(turn?h:(w-W*z)/2)+'px';f.style.top=(turn?(w-W*z)/2:0)+'px'
+ f.style.transform=(turn?'rotate(90deg) ':'')+'scale('+z+')'
+ hint.textContent=turn?'请将手机向左横过来玩':touch?'用手指按住花枝拖动':''
+}
+fit();onresize=fit;f.onload=()=>{fit();f.style.visibility='visible';document.querySelector('main').hidden=true};f.src='play.html'
+</script>

@@ -1,0 +1,70 @@
+/* Secondary screens use the shop's own fabric and thread. */
+:root{--cloth:#f9e4e0;--trim:#da8b89;--letter:#633d3c;--seam:#c98c81}
+html[data-shop=bay]{--cloth:#e0eff6;--trim:#96c3dc;--letter:#304f65;--seam:#7fa6bb}
+html[data-shop=moon]{--cloth:#eee5fb;--trim:#b9a1e2;--letter:#54416c;--seam:#ab92c5}
+html[data-shop=paris]{--cloth:#ffe9e4;--trim:#edaca7;--letter:#743d4c;--seam:#dc989e}
+html[data-shop=velvet]{--cloth:#f2dbe2;--trim:#be768c;--letter:#581b36;--seam:#a66379}
+html[data-shop]{
+ --cotton:linear-gradient(135deg,color-mix(in srgb,var(--cloth) 81%,transparent),#fffaf1c9),url(assets/menu-0.webp) center/180% 180%;
+ --soft:color-mix(in srgb,var(--cloth) 63%,#fffdf8);
+ --button:linear-gradient(180deg,var(--soft),color-mix(in srgb,var(--trim) 68%,white));
+ --stitch:1px dashed color-mix(in srgb,var(--seam) 78%,transparent);
+ --rim-shadow:0 3px 0 color-mix(in srgb,var(--seam) 40%,transparent),0 4px 10px #45282214;
+}
+html body #app .modal-backdrop:not(#story-theater-modal){background:color-mix(in srgb,var(--letter) 30%,transparent)!important;backdrop-filter:blur(6px)}
+html body #app .modal-backdrop>:is(.journal-card,.dayend-card,.result-card),html body #market-view .market-stall-tray{
+ position:relative;isolation:isolate;--hem:clamp(44px,5vw,76px);background:transparent!important;
+ border:0!important;outline:none!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 10px 16px #3120243d);
+ padding:clamp(28px,3vw,48px)!important;color:var(--letter)!important;scrollbar-color:var(--trim) transparent;
+}
+html body #app .modal-backdrop>:is(.journal-card,.dayend-card,.result-card):before,html body #market-view .market-stall-tray:before{
+ content:"";position:absolute;inset:0;display:block;pointer-events:none;z-index:-2;
+ width:auto;height:auto;transform:none;opacity:1;box-shadow:none;background:none;border-radius:0;
+ border:0;border-image:url(assets/menu-0.webp) 25% fill / var(--hem) round;filter:var(--tint);
+}
+html body #app .modal-backdrop>:is(.journal-card,.dayend-card,.result-card):after,html body #market-view .market-stall-tray:after{
+ content:"";position:absolute;inset:calc(var(--hem)*.42);border:0;box-shadow:none;pointer-events:none;z-index:-1;
+ width:auto;height:auto;transform:none;opacity:.7;border-radius:calc(var(--hem)*.67);background:var(--cotton)
+}
+html body #app .modal-backdrop :is(.journal-head,.settings-actions,.book-page-head){border-color:var(--seam)!important;border-style:dashed;border-width:0 0 1px;background:none!important;box-shadow:none!important}
+html body #app .modal-backdrop .journal-head{padding:0 1.5em 10px}
+html body #app .modal-backdrop :is(.journal-head h2,.dayend-card h2,.book-page-head h2,.settings-label,.save-slot-title,.settings-val,.de-box strong,.j-kicker,.story-epigraph,.save-slot-meta,.save-slot-time,.de-desc,.de-box span,.settings-sub,.story-card h3){color:var(--letter)!important;text-shadow:none!important}
+html body #app .modal-backdrop :is(.journal-head h2,.dayend-card h2,.book-page-head h2){font-family:KaiTi,STKaiti,serif!important;letter-spacing:.08em;font-size:clamp(21px,2.3vw,34px)}
+html body #app :is(#settings-modal .settings-group,#save-modal .save-slot-list){background:none!important;border:0!important;box-shadow:none!important;padding:5px 7px!important;scrollbar-color:var(--trim) transparent}
+html body #app :is(.save-slot-card,.settings-row,.de-box,.de-festival-box,.book-page,.sc-teaser,.mkt-up-card,.mkt-fl-card,.mkt-blindbox-banner,.story-hero,.story-customer-card,.album-item){
+ background:#fffdf6b8!important;border:var(--stitch)!important;border-radius:16px!important;box-shadow:0 2px 4px #7954400d!important;color:var(--letter)!important
+}
+html body #app :is(.settings-row,.save-slot-card):hover{background:var(--soft)!important}
+html body #app :is(.settings-val,.save-slot-badge,.de-recommend,.mkt-mini-badge,.mbb-quota,.mkt-up-tag,.story-tab.active){
+ background:var(--cloth)!important;border:1px solid var(--seam)!important;color:var(--letter)!important;box-shadow:none!important;border-radius:10px!important;text-shadow:none!important
+}
+html body #app :is(.modal-backdrop,#market-view) :is(.btn-soft,.btn-warm,.save-btn-load,.save-btn-write,.save-btn-delete,.close-btn,.clay-select,.mkt-cat-tab,.stall-sign,.mkt-fl-card button,.mkt-up-card button,.story-replay-btn,.story-tab){
+ background:var(--soft)!important;color:var(--letter)!important;border:2px solid #fffaf1!important;border-radius:14px!important;
+ box-shadow:var(--rim-shadow)!important;text-shadow:none!important;outline:var(--stitch);outline-offset:-5px;filter:none!important
+}
+html body #app :is(.modal-backdrop,#market-view) :is(.btn-warm,.save-btn-load,.mkt-cat-tab.active,.stall-sign.active,.mkt-fl-card button,.mkt-up-card button,.story-tab.active){background:var(--button)!important}
+html body #app .modal-backdrop .close-btn{border-radius:50%!important;background:var(--button)!important}
+html body #app .modal-backdrop :is(.btn-soft,.btn-warm,.close-btn):before,html body #app .modal-backdrop :is(.btn-soft,.btn-warm,.close-btn):after{display:none!important}
+html body #app :is(.modal-backdrop,#market-view) button:focus-visible{outline:2px solid var(--letter)!important;outline-offset:1px}
+html body #app #settings-modal .clay-slider{background:linear-gradient(90deg,var(--trim),var(--cloth));border:1px solid var(--seam);box-shadow:inset 0 2px 4px #5c354216;accent-color:var(--trim)}
+html body #app #settings-modal .clay-slider::-webkit-slider-thumb{background:radial-gradient(circle at 38% 30%,white,#fff6e0 50%,var(--trim));border:2px solid var(--seam);box-shadow:0 2px 4px #563a352a}
+html body #app #settings-modal .clay-switch-track{border:1px solid var(--seam);background:#d9d5d1;box-shadow:inset 0 1px 4px #4a313828}
+html body #app #settings-modal input:checked+.clay-switch-track{background:var(--trim)}
+html body #app #settings-modal .clay-switch-track:after{background:#fffbef;border-color:var(--seam)}
+html body #app #market-view :is(.market-signpost,.market-stall-tray){color:var(--letter)}
+html body #market-view .market-stall-tray{--hem:42px;padding:20px 24px!important;background:var(--cotton)!important;background-clip:padding-box!important;border-radius:24px!important;border:var(--stitch)!important}
+html body #market-view .market-stall-tray:before,html body #market-view .market-stall-tray:after{display:none}
+html body #market-view :is(.stall-sign-txt strong,.stall-sign-txt small,.mkt-fl-name-row strong,.mkt-fl-price,.mkt-fl-meta-row,.mkt-up-title-row strong,.mbb-title,.mbb-desc){color:var(--letter)!important;text-shadow:none!important}
+@media(max-width:680px){html body #app .modal-backdrop>:is(.journal-card,.dayend-card,.result-card){--hem:30px;padding:16px!important}html body #app .modal-backdrop .journal-head{padding:0 8px 6px}}
+html body #app :is(#settings-modal .settings-card,#save-modal .save-card){display:flex;flex-direction:column;overflow:hidden!important;max-height:90vh}
+html body #app :is(#settings-modal,#save-modal) .journal-head{flex:none}
+html body #app :is(.preferences-scroll,#save-slot-list){min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:var(--trim) transparent;padding-bottom:6px}
+html body #app #settings-modal :is(.settings-section-head,.track-pill){color:var(--letter)!important;border-color:var(--seam)!important;text-shadow:none!important}
+html body #app #settings-modal .track-pill.active{background:var(--button)!important;box-shadow:var(--rim-shadow)!important}
+html body #app :is(.story-char-card,.sc-prog-badge,.market-signpost,.mkt-flower-cat-tabs){background:var(--soft)!important;border:var(--stitch)!important;box-shadow:var(--rim-shadow)!important;color:var(--letter)!important}
+html body #app :is(.market-signpost,.sc-meta) :is(span,h2,h3,strong,small,.sc-arc-name){color:var(--letter)!important;text-shadow:none!important}
+html body #app .modal-backdrop>:is(.journal-card,.dayend-card,.result-card):not(.settings-card,.save-card,.story-card){
+ background:var(--cotton)!important;background-clip:padding-box!important;border:14px solid transparent!important;border-image:url(assets/menu-0.webp) 25% / 38px round!important;padding:20px!important
+}
+html body #app .modal-backdrop>:is(.journal-card,.dayend-card,.result-card):not(.settings-card,.save-card,.story-card)::before,
+html body #app .modal-backdrop>:is(.journal-card,.dayend-card,.result-card):not(.settings-card,.save-card,.story-card)::after{display:none!important}

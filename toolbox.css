@@ -1,0 +1,79 @@
+/* The middle of the work mat stays clear in both orientations. */
+#morning.hands>.sign{
+ position:absolute;inset:5.4% 3.4% auto auto;width:auto;height:auto;padding:.67em 1.18em;
+ background:linear-gradient(155deg,#fffcf3,#fff1deed 65%,#dfedf5);border:3px solid ivory;
+ outline:1px dashed #cb9e77;outline-offset:-6px;border-radius:1.1em;letter-spacing:.04em;
+ font:600 clamp(13px,1.12vw,19px)/1.15 "Microsoft YaHei",sans-serif;
+ box-shadow:0 4px #b59479,0 6px 12px #633c273a;transform-origin:50% -4vh;z-index:12;cursor:default
+}
+#morning.hands>.sign:before,#morning.hands>.sign:after{content:'';position:absolute;bottom:97%;width:4px;height:7vh;background:repeating-linear-gradient(35deg,#b78c63 0 2px,#ffecce 2px 5px);box-shadow:1px 0 2px #57391b46}
+#morning.hands>.sign:before{left:17%}#morning.hands>.sign:after{right:17%}
+#morning.hands>.sign.held-object{cursor:grab}
+#morning.hands>.sign.show-grip{animation:gentleSwing 2.7s ease-in-out infinite}
+#morning.hands[data-stage="8"].acting>.sign{animation:clockTurn .64s both}
+@keyframes gentleSwing{0%,100%{rotate:-2deg}50%{rotate:2deg}}
+#morning.hands[data-stage="8"]:not(.wash-time) header{display:none}
+#morning.hands:not([data-equipment="thorn_stripper"]) :is(.stripper,.pliers-rest),#morning.hands:not(.wash-time) .wipe-cloth{display:none}
+#morning.hands .pliers-rest{display:none}
+#morning.hands[data-equipment="thorn_stripper"] .mat .stripper{left:65%;top:58%}
+#morning.hands.using-pliers .mat .stripper{left:41%;top:41%}
+#morning.hands .wipe-cloth{left:15%;top:84%}
+#morning.hands .flower-kit,.flower-kit{position:absolute;right:1.35%;bottom:2.4%;z-index:48;width:max-content;text-align:center;font:600 13px/1.25 "Microsoft Yahei",sans-serif;color:#43627a}
+:is(#morning,#studio-view) .flower-kit button{position:static;inset:auto;display:flex;align-items:center;justify-content:center;cursor:pointer;background:none;border:none;box-shadow:none;outline:none;margin:0;padding:0;font:inherit;color:inherit;transition:filter .15s;touch-action:manipulation}
+:is(#morning,#studio-view) .flower-kit button:focus-visible{outline:2px solid #4e88a8}
+:is(#morning,#studio-view) .flower-kit button.kit-handle{flex-direction:column;gap:0;width:clamp(62px,5.6vw,95px);filter:drop-shadow(0 3px 3px #48362644);font-size:12px}
+.flower-kit .kit-handle svg{width:100%;height:auto}
+.flower-kit .kit-handle span{background:#fff6e3;padding:2px 8px;border-radius:14px;margin-top:-6px;box-shadow:0 2px 2px #81553233}
+.flower-kit section[hidden]{display:none!important}
+.flower-kit section{position:absolute;bottom:calc(100% + 10px);right:0;width:clamp(150px,15.5vw,246px);background:#fff9edef;backdrop-filter:blur(12px);border-radius:22px;padding:9px;border:3px solid #fffbed;outline:1px dashed #acbfc7;outline-offset:-6px;box-shadow:0 8px 28px #71473340}
+.flower-kit .kit-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 6px 6px}
+:is(#morning,#studio-view) .kit-head button{font-size:20px;width:26px;height:26px}
+.flower-kit .kit-items{display:grid;grid-template-columns:repeat(2,1fr);max-height:47vh;overflow:auto;gap:5px;scrollbar-width:thin;scrollbar-color:#aac3d3 transparent}
+:is(#morning,#studio-view) .kit-items button{flex-direction:column;gap:2px;border-radius:13px;background:#e0eef4;padding:5px 0;font-size:clamp(11px,.88vw,14px);min-width:0}
+:is(#morning,#studio-view) .kit-items button[aria-disabled=true]{background:#f3e9db;color:#856e5d;filter:saturate(.46);cursor:help}
+:is(#morning,#studio-view) .kit-items button:hover{box-shadow:inset 0 0 0 2px #fcaf89}
+.flower-kit .kit-items svg{width:clamp(32px,6vh,64px);height:clamp(32px,6vh,64px)}
+.flower-kit small{display:block;padding:6px 0 1px;font-size:11px;line-height:1.4}
+.aaa-photo-mode .flower-kit,#studio-view #tool-switch[aria-expanded=false]{display:none!important}
+#studio-view.tools-open .flower-kit{display:none}
+@media(max-width:990px){#studio-view .flower-kit{bottom:32%;right:.6%}#studio-view .kit-items{max-height:30vh}}
+@media(max-aspect-ratio:1.32){
+ #morning.hands>.sign{top:3%;right:1.5%;font-size:12px;padding:.6em .9em}
+ #morning.hands header{top:10%;padding:.65em 1em}
+ #morning.hands .flower-kit{bottom:55%;right:2%}
+ #morning.hands .flower-kit section{bottom:0;right:calc(100% + 6px);width:min(70vw,295px)}
+ #morning.hands .kit-items{max-height:24vh;grid-template-columns:repeat(3,1fr)}
+ #studio-view .flower-kit{bottom:auto;top:14%;right:2%}
+ #studio-view .flower-kit section{top:-12vh;bottom:auto;right:calc(100% + 6px);width:min(68vw,350px)}
+ #studio-view .kit-items{max-height:17vh;grid-template-columns:repeat(4,1fr)}
+}
+@media(max-height:500px){.flower-kit .kit-items{max-height:34vh}.flower-kit .kit-head{padding:0}.flower-kit small{display:none}}
+#morning.hands>.sign:before,#morning.hands>.sign:after{inset:auto auto 100% 18%;rotate:0deg;transform:none;animation:none;border:none;border-radius:2px}
+#morning.hands>.sign:after{left:auto;right:18%}
+#morning.hands:not([data-stage="8"])>.sign .shop-status:before{background:radial-gradient(circle at 34% 25%,#fff1db,#f99971 55%,#c3684c)}
+@media(min-aspect-ratio:1.32) and (min-height:501px){
+ .flower-kit section{bottom:calc(100% + 17vh);width:clamp(148px,14.5vw,218px)}
+ .flower-kit .kit-items{max-height:34vh}
+ #morning .flower-kit section{bottom:calc(100% + 16vh)}
+ #studio-view .flower-kit section{bottom:calc(100% + 15vh)}
+}
+@media(min-aspect-ratio:1.32) and (max-width:990px){
+ #studio-view .flower-kit section{bottom:calc(100% + 6px)}
+}
+@media(max-aspect-ratio:1.32){
+ #morning.hands header{left:2%;top:2%;width:58%;transform:none;font-size:clamp(11px,2.85vw,14px);padding:1em .7em}
+ #morning.hands header h2{font-size:1.23em}
+ #morning.hands .lesson{font-size:1em}
+ #morning.hands .flower-kit section{max-height:42vh}
+ #morning.hands .kit-items{max-height:calc(42vh - 84px)}
+}
+@media(max-height:520px){#morning.hands .flower-kit .kit-items{max-height:26vh}}
+@media(max-aspect-ratio:1.32) and (max-height:520px){#morning.hands .flower-kit .kit-items{max-height:18vh}}
+@media(min-aspect-ratio:1.32) and (min-height:530px){
+ .flower-kit .kit-items{grid-auto-rows:clamp(60px,9vh,94px);max-height:calc(clamp(60px,9vh,94px)*3 + 10px);scroll-snap-type:y proximity}
+ .flower-kit .kit-items button{scroll-snap-align:start}
+ .flower-kit .kit-items svg{height:clamp(31px,5.5vh,58px)}
+}
+@media(max-aspect-ratio:1.32) and (min-height:540px){
+ #morning.hands .kit-items{max-height:19vh}
+}

@@ -1,0 +1,1943 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>多灵球的花店 · 蜜桃海边 | Peach Bay Florist</title>
+  <meta name="description" content="在蜜桃湾的毛绒小花房里，亲手挑选 7 种绒花、花瓶与手工高定包装纸丝带，修剪去刺并盖上火漆印章，生成你的专属治愈明信片！" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="多灵球的花店 · 蜜桃海边" />
+  <meta property="og:description" content="亲手插一束会发光的毛绒鲜花，盖上暖金火漆印章送给温柔的你" />
+  <meta property="og:image" content="assets/bay.webp" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%235b3416' stroke='%23e8b55d' stroke-width='4'/%3E%3Cellipse cx='32' cy='35' rx='15' ry='17' fill='%23ffdf85'/%3E%3Cellipse cx='32' cy='35' rx='9' ry='12' fill='%23fff6d1'/%3E%3Crect x='23' y='14' width='18' height='5' rx='2.5' fill='%23c48536'/%3E%3Crect x='25' y='50' width='14' height='4' rx='2' fill='%23c48536'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+<link rel="stylesheet" href="peach.css"><link rel="stylesheet" href="lace.css"><style>body{overscroll-behavior:none}canvas,.held-object,#payGun,.stock-bundle,.wipe-cloth,.stripper,.paper{touch-action:none}*{-webkit-touch-callout:none}img{-webkit-user-drag:none}</style></head>
+<body>
+  <div id="app">
+    <!-- ============ 顶部极简双角暖光 HUD（左：胡桃木日历天气牌 + 玻璃贝壳罐；右：4 枚沉静木作键 + 蜜桃湾悬挂抽屉） ============ -->
+    <header id="top-bar" class="hidden">
+      <div class="bar-left">
+        <button type="button" id="weather-pill" class="pill day-pill day-plaque" title="今日天气风向与花房星级">
+          <span class="day-code" id="hud-day">DAY 01</span>
+          <span class="sep">·</span>
+          <span id="hud-day-title">暖灯初亮</span>
+          <span class="sep">·</span>
+          <span id="hud-weather-ic" class="clay-ic clay-ic-sm" data-icon="sun"></span>
+          <span id="hud-weather">晴窗晨露</span>
+          <span class="sep">·</span>
+          <span class="clay-ic clay-ic-xs" data-icon="star"></span>
+          <img class="owner-badge" src="assets/owner.webp" alt="多灵球"><strong id="hud-rank">见习</strong>
+        </button>
+        <div class="pill coin-pill shell-jar-pill" title="蜜桃湾流通的发光贝壳：用于换取网红鲜花、实景软装、名器花瓶与筹备暖灯花祭">
+          <span class="coin-badge clay-ic" data-icon="shell"></span>
+          <strong id="hud-coins">120</strong>
+        </div>
+        <div id="streak-badge" class="streak-badge hidden" title="连续获得 S 级评级！连胜越长贝壳加赏越高（最高 +30%）">
+          <span class="clay-ic clay-ic-sm" data-icon="sparkle"></span>
+          <span id="streak-badge-text">暖灯连胜×2</span>
+        </div>
+      </div>
+
+      <div class="bar-right">
+        <div hidden inert style="display:none!important"><button type="button" id="btn-open-plaza" class="town-item plaza-pill-btn"  title="走出花房去湖畔暖灯广场散步，偶遇小镇居民聊天领灵感、查看花祭筹备实景">
+              <span class="clay-ic" data-icon="lantern"></span>
+              <span class="town-item-label">湖畔暖灯广场</span>
+              <span id="plaza-dot" class="beach-dot" aria-hidden="true"></span>
+            </button><button type="button" id="btn-open-beach" class="town-item beach-pill-btn"  title="去蜜桃海湾退潮海滩挖发光贝壳、采稀有网红花、开漂流瓶">
+              <span class="clay-ic" data-icon="wave"></span>
+              <span class="town-item-label">河湾赶海</span>
+              <span id="beach-dot" class="beach-dot" aria-hidden="true"></span>
+            </button><button type="button" id="btn-open-market" class="town-item market-pill-btn" >
+              <span class="clay-ic" data-icon="basket"></span>
+              <span class="town-item-label">晨市与升级</span>
+              <span id="market-dot" class="market-dot hidden" aria-hidden="true"></span>
+            </button><button type="button" id="btn-open-planter" class="town-item planter-pill-btn"  title="在阳光窗台亲手播种、浇水并收获珍稀鲜花（雨天自动免浇水！）">
+              <span class="clay-ic" data-icon="pot"></span>
+              <span class="town-item-label">窗台小花圃</span>
+              <span id="planter-dot" class="beach-dot hidden" aria-hidden="true"></span>
+            </button><button type="button" id="btn-open-drycraft" class="town-item drycraft-pill-btn"  title="将富余鲜花压制成琥珀押花书签、香薰干花束与浮游花瓶，高价上架或赠予居民">
+              <span class="clay-ic" data-icon="leaf"></span>
+              <span class="town-item-label">干花手作台</span>
+              <span id="drycraft-dot" class="beach-dot hidden" aria-hidden="true"></span>
+            </button><button type="button" id="btn-open-mystery" class="town-item mystery-pill-btn"  title="拆阅蜜桃湾神秘花语悬赏信，凭花语线索进花台破译贝壳与花种赏金">
+              <span class="clay-ic" data-icon="mail"></span>
+              <span class="town-item-label">神秘悬赏信</span>
+              <span id="mystery-dot" class="beach-dot hidden" aria-hidden="true"></span>
+            </button><button type="button" id="btn-open-guide" class="town-item" >
+              <span class="clay-ic" data-icon="lesson"></span>
+              <span class="town-item-label">花艺美学课</span>
+            </button></div>
+        <div class="town-drawer-wrap">
+          <button type="button" id="btn-town-drawer" class="pill-btn town-btn" aria-expanded="false" aria-controls="town-drawer" title="花店菜单">
+            <span class="clay-ic" data-icon="compass"></span>
+            <span>花店</span>
+            <span id="town-dot" class="town-dot hidden" aria-hidden="true"></span>
+          </button>
+          <div id="town-drawer" class="town-drawer hidden" role="menu" aria-label="花店菜单">
+            
+            
+            
+            
+            
+            
+            <button type="button" id="btn-free-create" class="town-item" role="menuitem">
+              <span class="clay-ic" data-icon="palette"></span>
+              <span class="town-item-label" id="free-create-label">自由创作</span>
+            </button>
+            
+            <button type="button" id="btn-open-album" class="town-item" role="menuitem">
+              <span class="clay-ic" data-icon="gallery"></span>
+              <span class="town-item-label">我的作品集</span>
+              <strong class="town-item-cnt" id="hud-album-cnt">0</strong>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" id="btn-open-story" class="pill-btn story-pill-btn" title="翻开暖灯手账簿：居民回信与店主手记">
+          <span class="clay-ic" data-icon="book"></span>
+          <span>手账簿</span>
+          <strong id="hud-story-cnt">0/14</strong>
+          <span id="story-dot" class="story-dot hidden" aria-hidden="true"></span>
+        </button>
+        <button type="button" id="btn-photo-mode" class="pill-btn icon-btn photo-mode-btn" title="静享赏花拍照模式 (快捷键 P)" aria-label="静享赏花拍照模式">
+          <span class="clay-ic" data-icon="gallery"></span>
+        </button>
+        <button type="button" id="btn-mute" class="pill-btn icon-btn" title="开关童话八音盒" aria-label="开关音乐">
+          <span id="mute-ic" class="clay-ic" data-icon="soundOn"></span>
+        </button>
+        <button type="button" id="btn-open-settings" class="pill-btn icon-btn" title="游戏设置、3 槽位存档与返回主菜单" aria-label="游戏设置">
+          <span class="clay-ic" data-icon="gear"></span>
+        </button>
+      </div>
+    </header>
+
+    <div id="toast"></div>
+    <div id="ach-banner" class="ach-banner hidden" aria-live="polite">
+      <span id="ach-banner-ic" class="ach-banner-ic clay-ic" data-icon="trophy"></span>
+      <div class="ach-banner-body">
+        <span class="ach-banner-kicker">荣誉勋章解锁</span>
+        <strong id="ach-banner-name">初绽暖灯</strong>
+      </div>
+    </div>
+    <div id="coin-fly-layer" class="coin-fly-layer" aria-hidden="true"></div>
+
+    <!-- ============ 视图 1：毛绒花房前厅（第一人称正面柜台 · 三层纵深迎客舞台） ============ -->
+    <section id="lobby-view">
+      <!-- 第 1 层（远景）：正对视平线的花房内景、暖灯、拱窗剪影、右侧木门风铃与日光花瓣 -->
+      <div class="lobby-bg-wrap" id="lobby-far-layer">
+        <img id="lobby-bg-img" src="assets/bay.webp" alt="多灵球的花店童话前厅远景" />
+        <div class="lantern-glow" aria-hidden="true"></div>
+        <div class="lobby-motes" id="lobby-motes" aria-hidden="true"></div>
+
+        <!-- 实景软装与花祭筹备层（购买后立即在花房实景绽放，纯装饰零遮挡！） -->
+        <div id="decor-curtain" class="lobby-decor-curtain" aria-hidden="true">
+          <svg viewBox="0 0 420 96" preserveAspectRatio="none" class="decor-curtain-svg">
+            <path d="M8,8 Q110,48 210,20 Q310,48 412,8" fill="none" stroke="#c79e6b" stroke-width="3.2" stroke-linecap="round"/>
+            <path d="M12,12 Q62,52 112,26 Q162,54 210,22 Q258,54 308,26 Q358,52 408,12" fill="rgba(255,247,232,0.72)" stroke="#d9bc8e" stroke-width="1.6"/>
+            <g fill="#d88d8f" stroke="#7d4a2b" stroke-width="1.1">
+              <circle cx="62" cy="40" r="6"/><circle cx="162" cy="43" r="5.5"/><circle cx="258" cy="43" r="5.5"/><circle cx="358" cy="40" r="6"/>
+            </g>
+            <g fill="#8fae7a" stroke="#536b43" stroke-width="1.1">
+              <ellipse cx="48" cy="36" rx="7" ry="3.4" transform="rotate(-24 48 36)"/>
+              <ellipse cx="76" cy="38" rx="7" ry="3.4" transform="rotate(24 76 38)"/>
+              <ellipse cx="148" cy="39" rx="7" ry="3.4" transform="rotate(-20 148 39)"/>
+              <ellipse cx="176" cy="40" rx="7" ry="3.4" transform="rotate(20 176 40)"/>
+              <ellipse cx="244" cy="40" rx="7" ry="3.4" transform="rotate(-20 244 40)"/>
+              <ellipse cx="272" cy="39" rx="7" ry="3.4" transform="rotate(20 272 39)"/>
+              <ellipse cx="344" cy="38" rx="7" ry="3.4" transform="rotate(-24 344 38)"/>
+              <ellipse cx="372" cy="36" rx="7" ry="3.4" transform="rotate(24 372 36)"/>
+            </g>
+            <g fill="#f0c869" stroke="#8b5a1e" stroke-width="1">
+              <circle cx="112" cy="32" r="4.5"/><circle cx="210" cy="28" r="5"/><circle cx="308" cy="32" r="4.5"/>
+            </g>
+          </svg>
+        </div>
+        <div id="decor-fest-lights" class="lobby-decor-fest-lights" aria-hidden="true">
+          <span class="fl-bulb b1"></span><span class="fl-bulb b2"></span><span class="fl-bulb b3"></span>
+          <span class="fl-bulb b4"></span><span class="fl-bulb b5"></span><span class="fl-bulb b6"></span>
+          <span class="fl-bulb b7"></span><span class="fl-bulb b8"></span><span class="fl-bulb b9"></span>
+        </div>
+        <div id="decor-fest-bunting" class="lobby-decor-fest-bunting" aria-hidden="true">
+          <span class="fb-flag f1"></span><span class="fb-flag f2"></span><span class="fb-flag f3"></span>
+          <span class="fb-flag f4"></span><span class="fb-flag f5"></span><span class="fb-flag f6"></span>
+        </div>
+        <div id="decor-gramophone" class="lobby-decor-gramophone" aria-hidden="true" title="古董留声机">
+          <svg viewBox="0 0 72 72" class="decor-gramo-svg">
+            <rect x="14" y="48" width="44" height="16" rx="4" fill="#6f4320" stroke="#3c210b" stroke-width="2"/>
+            <rect x="20" y="53" width="32" height="5" rx="2" fill="#d9a44b"/>
+            <ellipse cx="36" cy="46" rx="18" ry="4.5" fill="#2c2019" stroke="#cfa154" stroke-width="1.6"/>
+            <circle cx="36" cy="46" r="4.5" fill="#e6b65a"/>
+            <path d="M48,46 C50,35 44,24 30,18 L24,27 C34,30 41,36 43,46 Z" fill="#e2b458" stroke="#6f4616" stroke-width="1.8"/>
+            <ellipse cx="26" cy="22" rx="9" ry="12" transform="rotate(-25 26 22)" fill="#f4cf7a" stroke="#784a16" stroke-width="1.8"/>
+            <ellipse cx="25" cy="22" rx="4.5" ry="6.5" transform="rotate(-25 25 22)" fill="#9f6724"/>
+          </svg>
+          <span class="gramo-note n1">♪</span>
+          <span class="gramo-note n2">♫</span>
+        </div>
+
+        <!-- 拱窗外路过的温暖剪影（居民推门前先从正中拱窗外走过！） -->
+        <div class="window-pass-clip" aria-hidden="true">
+          <div id="window-passer" class="window-passer"></div>
+        </div>
+        <!-- 窗景天气实况氛围层（晴日浮尘 / 细雨斜丝 / 晚风花瓣） -->
+        <div class="lobby-weather-fx" id="lobby-weather-fx" aria-hidden="true"></div>
+
+        <!-- 推门瞬间从右侧木门洒入花房的斜射暖阳与随风飘入的花瓣微风 -->
+        <div id="door-breeze" class="door-breeze" aria-hidden="true">
+          <div class="door-sunbeam"></div>
+          <div id="door-petals" class="door-petals"></div>
+        </div>
+
+        <!-- 悬挂在右侧木门门楣上的复古锻铁古铜门铃（低饱和立体材质，推门时轻摇响铃） -->
+        <div id="door-bell-rig" class="door-bell-rig" aria-hidden="true">
+          <div class="bell-pendulum">
+            <svg class="bell-chime-svg" viewBox="0 0 48 56" aria-hidden="true">
+              <defs>
+                <linearGradient id="bronzeBellGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#c99a56"/>
+                  <stop offset="48%" stop-color="#8b5b24"/>
+                  <stop offset="100%" stop-color="#4e2e0f"/>
+                </linearGradient>
+              </defs>
+              <path d="M12,6 H36" stroke="#3f2511" stroke-width="4" stroke-linecap="round"/>
+              <path d="M24,6 V16" stroke="#5b391a" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="24" cy="17" r="2.6" fill="#7c5224" stroke="#3f2511" stroke-width="1.2"/>
+              <path d="M15,35 C15,24 19,18 24,18 C29,18 33,24 33,35 L36,39 H12 Z" fill="url(#bronzeBellGrad)" stroke="#3e230c" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M18.5,24 C19.5,21 21.5,20 22.8,20" fill="none" stroke="rgba(255,235,190,0.48)" stroke-width="1.4" stroke-linecap="round"/>
+              <ellipse cx="24" cy="40.5" rx="3.2" ry="2.6" fill="#5e3a16" stroke="#3b210b" stroke-width="1.1"/>
+            </svg>
+          </div>
+          <span class="bell-ring-wave w1"></span>
+          <span class="bell-ring-wave w2"></span>
+          <span class="bell-note">叮铃~</span>
+        </div>
+      </div>
+
+      <!-- 门廊来客木质手写迎客牌 -->
+      <div id="door-banner" class="door-banner" aria-live="polite">
+        <span class="db-bell clay-ic clay-ic-sm" data-icon="bell"></span>
+        <span id="door-banner-text">叮铃—— 有小镇居民推门进来啦</span>
+      </div>
+
+      <!-- 第 2 层（中景）：站在前景原木柜台正后方的 3D 粘土小镇居民 -->
+      <div id="npc-stage" class="npc-stage hidden" title="点一点和柜台对面的居民打招呼">
+        <div id="npc-mood-aura" class="npc-mood-aura" aria-hidden="true"></div>
+        <div id="npc-puffs" class="npc-puffs" aria-hidden="true"></div>
+        <div class="petal-door" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div id="npc-figure-wrap" class="npc-figure-wrap">
+          <img id="npc-figure" class="npc-figure" alt="童话镇客人" />
+          <canvas id="npc-rig-canvas" class="npc-rig-canvas" aria-hidden="true"></canvas>
+        </div>
+        <img id="carried-flowers" alt="顾客带走的花" hidden>
+        <div id="npc-act-sign" class="npc-act-sign" aria-hidden="true"></div>
+        <div id="npc-emote" class="npc-emote" aria-hidden="true">
+          <span id="npc-emote-icon" class="emote-ic clay-ic clay-ic-sm" data-icon="mail"></span>
+          <span id="npc-emote-text" class="emote-txt">早安呀！</span>
+        </div>
+        <div id="npc-hearts" class="npc-hearts" aria-hidden="true"></div>
+      </div>
+
+      <!-- 第 3 层（前景）：横贯底部的雕花橡木花艺柜台 -->
+      <div class="lobby-counter-layer" id="lobby-counter-layer">
+        <img class="counter-front-img" src="assets/counter_front.webp" alt="多灵球的花店原木柜台" />
+        <div id="decor-candle" class="lobby-decor-candle" aria-hidden="true">
+          <div class="decor-runner"></div>
+          <div class="decor-candlestick">
+            <span class="candle-halo"></span>
+            <span class="candle-flame"></span>
+            <span class="candle-wax"></span>
+            <span class="candle-base"></span>
+          </div>
+        </div>
+        <div class="counter-wood-plate" aria-hidden="true"><span class="clay-ic clay-ic-xs" data-icon="flower"></span> <span>多灵球的花店</span></div>
+
+        <!-- 镇店精选代表作实物展台 -->
+        <div id="showcase-window" class="lobby-showcase showcase-window hidden" title="柜台镇店精选展品">
+          <img id="showcase-window-img" alt="柜台镇店精选花束" />
+          <span class="showcase-tag" id="showcase-window-tag">精选</span>
+        </div>
+        <div id="showcase-counter" class="lobby-showcase showcase-counter hidden" title="柜台镇店精选展品">
+          <img id="showcase-counter-img" alt="柜台镇店精选花束" />
+          <span class="showcase-tag" id="showcase-counter-tag">精选</span>
+        </div>
+
+        <!-- 交付后直接摆在店主与居民之间的实景粘土花束 -->
+        <div id="counter-bouquet" class="counter-bouquet hidden">
+          <img id="counter-bouquet-img" alt="柜台交付花束" />
+        </div>
+
+        <!-- 6 位居民以物易物赠予的实景纪念信物陈列架 -->
+        <div id="counter-keepsakes" class="counter-keepsakes" aria-label="居民回礼纪念信物"></div>
+
+        <!-- 多灵球的花店常驻 3D 粘土橘猫店宠「麦芽」（轻点撸猫呼噜 + 每日窗台小幸运礼！） -->
+        <button type="button" id="shop-cat-stage" class="shop-cat-stage" title="轻点抚摸店宠橘猫「麦芽」听它呼噜，每天还会送你一份小幸运！">
+          <div id="shop-cat-bubble" class="shop-cat-bubble hidden" aria-live="polite"></div>
+          <div id="shop-cat-fx" class="shop-cat-fx" aria-hidden="true"></div>
+          <img class="shop-cat-img" src="assets/shop_cat.webp" alt="多灵球的花店店宠橘猫麦芽" />
+          <span class="shop-cat-badge" id="shop-cat-badge">
+            <span class="clay-ic clay-ic-xs" data-icon="paw"></span>
+            <span>麦芽</span>
+          </span>
+        </button>
+      </div>
+
+      <!-- 第 4 层（对话与订单便签层）：上方紧贴人物嘴边的有机棉麻绘本气泡 + 下方和纸胶带牛皮纸心愿便签 -->
+      <div class="lobby-dialogue-group" id="lobby-dialogue-group">
+        <!-- 有机棉麻对话气泡（左上角突出手绘角色名牌，尖角直指居民嘴边！） -->
+        <div id="speech-panel" class="speech-panel hidden">
+          <div class="speech-nameplate">
+            <div class="nameplate-main">
+              <h2 id="cust-name">邮差少年 · 阿莫</h2>
+              <small id="cust-title">蜜桃湾的晨间送信人</small>
+            </div>
+            <span id="lobby-bond-pill" class="bond-mini-pill">Lv.1 初识</span>
+            <span class="order-chip" id="order-progress">今日第 1 位来客</span>
+          </div>
+
+          <!-- 柜台正常点单视图（逐句短拍对白 + 轻点翻页 + 说完后再展露插花操作！） -->
+          <div id="speech-order-body">
+            <div class="speech-dialogue-stage" id="speech-dialogue-stage" title="轻点对话气泡可继续下一句">
+              <p class="speech-text" id="cust-dialogue"></p>
+              <div class="speech-pager" id="speech-pager">
+                <span class="speech-step-dots" id="speech-step-dots">1 / 3</span>
+                <div class="pager-right">
+                  <button type="button" id="btn-skip-dialogue" class="pager-skip-btn" title="跳过对白直接看需求">跳过</button>
+                  <span class="pager-next" id="speech-next-hint">轻点继续 ▾</span>
+                </div>
+              </div>
+            </div>
+            <div id="ask-reveal-box" class="ask-reveal-box hidden">
+              <p class="ask-reply-text" id="ask-reply-text"></p>
+              <span class="ask-hint-tag" id="ask-hint-tag"></span>
+            </div>
+            <div class="speech-actions hidden" id="speech-actions">
+              <button type="button" id="space-order" class="btn-soft">立体花台</button>
+              <button type="button" id="btn-start-arrange" class="btn-warm">
+                <span class="clay-ic" data-icon="shears"></span>
+                <span>开始插花</span>
+              </button>
+              <button type="button" id="btn-ask-deeper" class="btn-soft ask-btn">
+                <span class="clay-ic" data-icon="chat"></span>
+                <span id="ask-btn-label">细问一句</span>
+              </button>
+              <button type="button" id="btn-lobby-market" class="btn-soft">
+                <span class="clay-ic" data-icon="basket"></span>
+                <span>逛花市</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 交付完成原地当面反馈视图 -->
+          <div id="speech-delivery-body" class="hidden">
+            <div class="deliv-hero-row">
+              <div class="deliv-grade-badge" id="deliv-grade">S</div>
+              <div class="deliv-score-info">
+                <strong id="deliv-title">童话花艺宗师 · 96分</strong>
+                <span id="deliv-sub-scores">心意 40 · 层次 35 · 色彩 25</span>
+              </div>
+            </div>
+            <p class="speech-text deliv-reply" id="deliv-reply"></p>
+            <div class="deliv-rewards-bar">
+              <span class="dr-pill dr-coin" id="deliv-coin-pill"></span>
+              <span class="dr-pill dr-profit hidden" id="deliv-profit-pill"></span>
+              <span class="dr-pill dr-tip" id="deliv-tip-pill"></span>
+              <span class="dr-pill dr-tip hidden" id="deliv-streak-pill"></span>
+              <span class="dr-pill dr-keepsake hidden" id="deliv-keepsake-pill"></span>
+              <button type="button" class="dr-pill dr-letter hidden" id="btn-deliv-open-letter"></button>
+            </div>
+            <div class="deliv-main-actions">
+              <button type="button" id="btn-deliv-next" class="btn-warm">
+                <span class="clay-ic" data-icon="bell"></span>
+                <span id="deliv-next-label">挥手送别，迎接下一位居民</span>
+              </button>
+            </div>
+            <div class="deliv-opt-actions">
+              <button type="button" id="btn-deliv-postcard" class="btn-mini-soft">
+                <span class="clay-ic clay-ic-sm" data-icon="waxSeal"></span>
+                <span>盖火漆制明信片 / 分享（可选）</span>
+              </button>
+              <button type="button" id="btn-deliv-star" class="btn-mini-soft">
+                <span class="clay-ic clay-ic-sm" data-icon="star"></span>
+                <span id="deliv-star-label">摆上柜台精选</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 贴着条纹和纸胶带的倾斜牛皮纸订单便签（说到花材需求时顺滑贴出，交付后静默收起） -->
+        <aside id="order-slip-card" class="order-slip-card hidden" aria-label="客人心愿便签">
+          <div class="order-slip-head">
+            <span class="order-slip-tag">
+              <span class="clay-ic clay-ic-sm" data-icon="clip"></span>
+              <span>心愿便签</span>
+            </span>
+            <div class="budget-pill" id="cust-budget-pill" title="顾客基础预算与最高弹性上限；细问心事可进一步探出更高加价空间">
+              <span class="clay-ic clay-ic-sm" data-icon="shell"></span>
+              <span class="budget-prefix">预算</span>
+              <strong id="cust-budget">90~112</strong>
+            </div>
+          </div>
+          <div class="order-style-row" id="order-style-row">
+            <span class="order-style-pill" id="cust-style-tag">
+              <span class="clay-ic clay-ic-xs" data-icon="sparkle"></span>
+              <span id="cust-style-text">风格偏好 · 清雅禅意风</span>
+            </span>
+          </div>
+          <div class="speech-meaning" id="cust-meaning"></div>
+          <div class="speech-req hidden" id="cust-req"></div>
+          <div id="order-echo-whisper" class="order-echo-whisper hidden"></div>
+          <div class="lobby-req-visual" id="lobby-req-visual"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ============ 视图 2：HiDPI 超清微距原木插花操作台 ============ -->
+    <section id="studio-view" class="hidden">
+      <canvas id="atelier-canvas"></canvas>
+      <aside id="stem-pad" hidden aria-label="调整单枝花">
+        <button type="button" id="pad-next" title="切换花枝"></button>
+        <output id="pad-info"></output>
+        <button type="button" data-step="up">↑ 上移</button><button type="button" data-step="down">↓ 下移</button>
+        <button type="button" data-step="left">← 左移</button><button type="button" data-step="right">右移 →</button>
+        <button type="button" data-step="front">前一层</button><button type="button" data-step="back">后一层</button>
+        <button type="button" data-step="tall">加高花枝</button><button type="button" data-step="short">降低花枝</button>
+        <div id="pad-guide" hidden>左右手都可以<br>点花朵或花名换枝<br>按住方向键连续调<br>上移下移调位置<br>前后层调遮挡<br>加高降低调枝长<br>撤回还原上一步<br>回前厅离开花台</div>
+        <button type="button" id="pad-undo">↶ 撤回</button><button type="button" id="pad-help" aria-expanded="false" aria-controls="pad-guide">怎么调</button>
+        <button type="button" id="pad-tie">一键绑丝带</button>
+      </aside>
+
+      <!-- 顶部可视化顾客心愿实况木牌 + 实时花束预算盈亏账本条 -->
+      <div class="studio-order-bar" id="studio-order-bar">
+        <div class="so-top-row">
+          <div class="so-cust-badge" id="so-cust-badge">
+            <img id="so-cust-avatar" class="so-avatar" src="assets/npc_01.webp" alt="顾客头像" />
+            <div class="so-cust-meta">
+              <span class="so-who" id="so-who">阿莫的心愿</span>
+              <span class="so-mood" id="so-mood">满怀期待</span>
+            </div>
+          </div>
+          <div class="so-checklist" id="so-checklist"></div>
+          <span class="so-cnt" id="so-cnt">0 / 9 枝</span>
+        </div>
+        <div class="studio-budget-bar" id="studio-budget-bar" aria-live="polite">
+          <div class="sbb-meter-group">
+            <span class="sbb-label">
+              <span class="clay-ic clay-ic-xs" data-icon="shell"></span>
+              <span>估价/上限</span>
+            </span>
+            <div class="sbb-meter-track">
+              <div class="sbb-meter-fill" id="sbb-meter-fill"></div>
+            </div>
+            <strong class="sbb-quote" id="sbb-quote">0 / 112</strong>
+          </div>
+          <span class="sbb-sep" aria-hidden="true">·</span>
+          <span class="sbb-stat">花材成本 <strong id="sbb-cost">0</strong></span>
+          <span class="sbb-sep" aria-hidden="true">·</span>
+          <span class="sbb-stat sbb-profit-stat">预计净赚 <strong id="sbb-profit">+0</strong></span>
+          <span class="sbb-status state-room" id="sbb-status">加花可多赚</span>
+        </div>
+      </div>
+
+      <!-- v6 神秘花语悬赏解谜顶栏（仅在神秘悬赏模式下显示） -->
+      <div id="mystery-studio-bar" class="mystery-studio-bar hidden" aria-live="polite">
+        <div class="msb-top-row">
+          <div class="msb-title-wrap">
+            <span class="msb-badge">
+              <span class="clay-ic clay-ic-xs" data-icon="mail"></span>
+              <span>神秘悬赏解谜</span>
+            </span>
+            <strong id="msb-title">河岸书屋的匿名信</strong>
+            <span class="msb-bounty" id="msb-bounty">赏金 +145 贝壳</span>
+          </div>
+          <div class="msb-right-ops">
+            <span class="msb-stem-cnt" id="msb-stem-cnt">0 / 3+ 枝</span>
+            <button type="button" id="btn-cancel-mystery" class="btn-mini-soft msb-cancel-btn">放弃悬赏</button>
+          </div>
+        </div>
+        <div class="msb-clues-row" id="msb-clues-row"></div>
+      </div>
+
+      <!-- 旧花急救视觉引导牌（仅在旧花急救委托 d2_1 / d4_1 显示） -->
+      <div id="rescue-stem-badge" class="rescue-stem-badge hidden" aria-live="polite">
+        <span id="rescue-stem-ic" class="clay-ic clay-ic-sm" data-icon="leaf"></span>
+        <span id="rescue-stem-text">旧花急救：选中带绿光环的旧花修剪或去叶，帮它们重焕生机</span>
+      </div>
+
+      <!-- v3 秘传花语组合实时共鸣徽章 -->
+      <div id="studio-combo-pill" class="studio-combo-pill hidden" aria-live="polite">
+        <span class="clay-ic clay-ic-xs" data-icon="sparkle"></span>
+        <span id="studio-combo-text">秘传花语共鸣 · 春风拂玉 (+18 贝壳)</span>
+      </div>
+
+      <!-- v4 自由创作室：随机治愈花艺灵感主题签 -->
+      <div id="free-prompt-bar" class="free-prompt-bar hidden" aria-live="polite">
+        <span class="clay-ic clay-ic-xs" data-icon="palette"></span>
+        <span id="free-prompt-text">自由灵感签：雨夜旧书店窗台——以雾绿尤加利搭配奶白系花材，切换「星夜」光影试试</span>
+        <button type="button" id="btn-next-free-prompt" class="free-prompt-next">换一签</button>
+      </div>
+
+      <!-- 花箱正上方动态「下一步引导条」 -->
+      <div class="studio-guide-pill" id="studio-guide-pill" aria-live="polite">
+        <span class="sgp-ic clay-ic clay-ic-sm" data-icon="sparkle"></span>
+        <span id="studio-guide-text">点下方带「想要」金标的花材入瓶吧</span>
+      </div>
+
+      <!-- 侧面自愿学习竖排书签 -->
+      <button type="button" id="btn-side-guide-tab" class="side-guide-tab" title="自愿展开花艺美学手账">
+        <span class="clay-ic clay-ic-sm" data-icon="lesson"></span>
+        <span>美<br />学<br />课</span>
+      </button>
+
+      <!-- 左侧 4 款粘土/釉面花瓶切换栏 + v9 包装纸与丝带高定工坊入口 -->
+      <button id="vessel-peek" type="button" aria-controls="vessel-rail" aria-expanded="false">花器与包装 ▸</button>
+      <aside class="vessel-rail" id="vessel-rail">
+        <div id="vessel-rail-content" class="vessel-rail-content"></div>
+        <div class="craft-designer-triggers" id="craft-designer-triggers">
+          <button type="button" id="btn-open-wrap-designer" class="craft-trigger-btn" aria-expanded="false" aria-controls="craft-customizer-drawer" title="打开包装纸高定工坊（6 材质 × 12 色 × 8 图案 × 9 内衬 × 3 裁边）">
+            <span class="clay-ic clay-ic-xs" data-icon="wrap"></span>
+            <span>包装纸高定</span>
+          </button>
+          <button type="button" id="btn-open-ribbon-designer" class="craft-trigger-btn" aria-expanded="false" aria-controls="craft-customizer-drawer" title="打开丝带高定工坊（5 面料 × 12 色 × 3 结型 × 3 尾口）">
+            <span class="clay-ic clay-ic-xs" data-icon="ribbon"></span>
+            <span>丝带高定</span>
+          </button>
+        </div>
+      </aside>
+
+      <!-- v9 实时「包装纸高定 / 丝带高定」工坊抽屉（桌面锚定左侧栏旁，移动端底部弹层） -->
+      <aside id="craft-customizer-drawer" class="craft-customizer-drawer hidden" role="dialog" aria-label="花束高定工坊" aria-hidden="true">
+        <div class="craft-drawer-head">
+          <div class="craft-mode-tabs" role="tablist" aria-label="高定工坊模式">
+            <button type="button" id="btn-craft-tab-wrap" class="craft-mode-tab active" data-craft-tab="wrap" role="tab" aria-selected="true">
+              <span class="clay-ic clay-ic-xs" data-icon="wrap"></span>
+              <span>包装纸高定</span>
+            </button>
+            <button type="button" id="btn-craft-tab-ribbon" class="craft-mode-tab" data-craft-tab="ribbon" role="tab" aria-selected="false">
+              <span class="clay-ic clay-ic-xs" data-icon="ribbon"></span>
+              <span>丝带高定</span>
+            </button>
+          </div>
+          <button type="button" id="btn-close-craft-drawer" class="craft-close-btn" title="收起高定工坊" aria-label="收起高定工坊">
+            <span class="clay-ic clay-ic-xs" data-icon="close"></span>
+          </button>
+        </div>
+
+        <div class="craft-drawer-body">
+          <div id="craft-panel-wrap" class="craft-panel">
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">精品花店一键配方</span>
+                <span class="craft-group-sub" id="craft-wrap-summary">雾面欧雅纸 · 奶油杏</span>
+              </div>
+              <div class="craft-preset-grid" id="craft-wrap-presets"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">纸张材质</span>
+                <span class="craft-group-sub">6 款手感</span>
+              </div>
+              <div class="craft-pill-grid cols-3" id="craft-wrap-materials"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">外纸色卡</span>
+                <span class="craft-group-sub" id="craft-wrap-color-name">奶油杏</span>
+              </div>
+              <div class="craft-swatch-grid" id="craft-wrap-colors"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">纸面工艺花纹</span>
+                <span class="craft-group-sub">8 款纹样</span>
+              </div>
+              <div class="craft-pill-grid cols-2" id="craft-wrap-patterns"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">内衬雪梨纸</span>
+                <span class="craft-group-sub" id="craft-wrap-liner-name">象牙雪梨</span>
+              </div>
+              <div class="craft-swatch-grid liner-grid" id="craft-wrap-liners"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">纸剪裁边风格</span>
+                <span class="craft-group-sub">长刃纸剪</span>
+              </div>
+              <div class="craft-pill-grid cols-3" id="craft-wrap-edges"></div>
+            </div>
+          </div>
+
+          <div id="craft-panel-ribbon" class="craft-panel hidden">
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">丝带面料</span>
+                <span class="craft-group-sub" id="craft-ribbon-summary">哑光真丝缎带</span>
+              </div>
+              <div class="craft-pill-grid cols-2" id="craft-ribbon-materials"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">设计师配色</span>
+                <span class="craft-group-sub" id="craft-ribbon-color-name">未系丝带</span>
+              </div>
+              <div class="craft-swatch-grid ribbon-swatch-grid" id="craft-ribbon-colors"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">蝴蝶结造型</span>
+                <span class="craft-group-sub">3 款结型</span>
+              </div>
+              <div class="craft-pill-grid cols-3" id="craft-ribbon-bows"></div>
+            </div>
+            <div class="craft-group">
+              <div class="craft-group-head">
+                <span class="craft-group-title">丝带尾端剪法</span>
+                <span class="craft-group-sub">鹤形布剪</span>
+              </div>
+              <div class="craft-pill-grid cols-3" id="craft-ribbon-tails"></div>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 右侧选中花枝轻盈微调浮栏 -->
+      <aside class="stem-inspector" id="stem-inspector">
+        <div class="ins-title" id="ins-title">点击花材入瓶<br />可直接在画布拖拽摆位</div>
+        <!-- AAA 1.38× 微距鉴赏镜（置顶常驻可见，不被右下引导卡片遮挡） -->
+        <div class="loupe-section">
+          <button type="button" id="btn-studio-loupe" class="loupe-toggle-btn" aria-pressed="false" title="开启 1.38× 微距鉴赏镜，细赏花瓣露珠与粘土釉光">
+            <span class="clay-ic clay-ic-xs" data-icon="sparkle"></span>
+            <span>微距鉴赏 1.38×</span>
+          </button>
+        </div>
+        <!-- v9 外婆的五把专职花艺工具架 -->
+        <div class="florist-tool-section">
+          <div class="florist-tool-head">
+            <span class="clay-ic clay-ic-xs" data-icon="shears"></span>
+            <span>五把专职剪</span>
+            <span class="florist-tool-hint" id="florist-tool-hint">专剪专用</span>
+          </div>
+          <div class="florist-tool-rack" id="florist-tool-rack" role="group" aria-label="外婆的五把专职花艺工具"></div>
+        </div>
+        <div class="stem-chips hidden" id="stem-chips"></div>
+        <div class="ins-btns hidden" id="ins-btns">
+          <div class="ins-row">
+            <button type="button" class="ins-btn half trim-btn" id="btn-trim">
+              <span class="clay-ic clay-ic-xs" data-icon="shears"></span>
+              <span>剪短</span>
+            </button>
+            <button type="button" class="ins-btn half" id="btn-deleaf">
+              <span class="clay-ic clay-ic-xs" data-icon="leaf"></span>
+              <span id="deleaf-label">去叶</span>
+            </button>
+          </div>
+          <div class="ins-row">
+            <button type="button" class="ins-btn half" id="btn-tilt-l">↺ 左倾</button>
+            <button type="button" class="ins-btn half" id="btn-tilt-r">↻ 右倾</button>
+          </div>
+          <div class="ins-row">
+            <button type="button" class="ins-btn half" id="btn-flip">⇄ 翻转</button>
+            <button type="button" class="ins-btn half" id="btn-layer">⇕ 前后层</button>
+          </div>
+          <button type="button" class="ins-btn danger" id="btn-remove">↩ 取回此枝</button>
+        </div>
+        <div class="ins-global-ops">
+          <button type="button" class="ins-btn half" id="btn-undo" disabled title="撤回上一步 (Ctrl+Z)">
+            <span class="clay-ic clay-ic-xs" data-icon="undo"></span>
+            <span>撤回</span>
+          </button>
+          <button type="button" class="ins-btn half danger" id="btn-clear-vase" disabled title="全部退回库存重新插">
+            <span class="clay-ic clay-ic-xs" data-icon="trash"></span>
+            <span>清空</span>
+          </button>
+        </div>
+
+        <!-- 花香魔法喷雾台 -->
+        <div class="mist-section">
+          <div class="mist-title">
+            <span class="clay-ic clay-ic-xs" data-icon="sparkle"></span>
+            <span>花香喷雾</span>
+            <span id="mist-status-tag">点睛</span>
+          </div>
+          <div class="mist-row" id="mist-btns">
+            <button type="button" class="mist-btn" data-mist="dew" title="晨露青草香：清透水光粒子">
+              <span class="clay-ic clay-ic-xs" data-icon="mistDew"></span>
+              <span>晨露</span>
+            </button>
+            <button type="button" class="mist-btn" data-mist="honey" title="蜂蜜柑橘香：暖金蜜光粒子">
+              <span class="clay-ic clay-ic-xs" data-icon="mistHoney"></span>
+              <span>蜜橘</span>
+            </button>
+            <button type="button" class="mist-btn" data-mist="star" title="湖畔星雾香：梦幻星尘粒子">
+              <span class="clay-ic clay-ic-xs" data-icon="mistStar"></span>
+              <span>星雾</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 哑光真丝丝带结 & 黄金三角构图参考线 -->
+        <div class="ribbon-section">
+          <div class="mist-title">
+            <span class="clay-ic clay-ic-xs" data-icon="ribbon"></span>
+            <span>丝带结</span>
+            <div class="ribbon-head-ops">
+              <button type="button" id="btn-ribbon-designer-mini" class="guide-mini-toggle ribbon-craft-mini" title="打开丝带高定工坊（面料、结型、燕尾剪法）">高定 ▸</button>
+              <button type="button" id="btn-comp-guide" class="guide-mini-toggle" title="开关「天·人·地」黄金三角构图辅助线">构图线</button>
+            </div>
+          </div>
+          <div class="ribbon-dots" id="ribbon-dots" role="group" aria-label="真丝丝带配色">
+            <button type="button" class="rb-dot" data-ribbon="gold" style="--rb:#e2b55c" title="奶油金真丝结"></button>
+            <button type="button" class="rb-dot" data-ribbon="berry" style="--rb:#b84252" title="复古莓红真丝结"></button>
+            <button type="button" class="rb-dot" data-ribbon="sage" style="--rb:#6c9574" title="森林雾绿真丝结"></button>
+            <button type="button" class="rb-dot" data-ribbon="sakura" style="--rb:#e698ad" title="樱花粉真丝结"></button>
+            <button type="button" class="rb-dot" data-ribbon="star" style="--rb:#4d6ea8" title="星空蓝真丝结"></button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- 插花中途「居民探头突发加戏」悬赏气泡 -->
+      <div id="studio-twist-card" class="studio-twist-card hidden" aria-live="polite">
+        <img id="twist-avatar" class="twist-avatar" src="assets/npc_01.webp" alt="探头居民" />
+        <div class="twist-body">
+          <div class="twist-head">
+            <strong id="twist-who">阿莫探头补充</strong>
+            <span class="twist-reward" id="twist-reward">+25 贝壳</span>
+          </div>
+          <p id="twist-desc">刚才风好大！能顺手喷一下「晨露」定住水光吗？</p>
+        </div>
+      </div>
+
+      <!-- v9 外婆的花房小纸条（专剪专用零惩罚温情教学浮卡） -->
+      <div id="grandma-tool-note" class="grandma-tool-note hidden" role="status" aria-live="polite">
+        <div class="gtn-head">
+          <span class="gtn-badge">
+            <span class="clay-ic clay-ic-xs" data-icon="lesson"></span>
+            <span>外婆的小纸条</span>
+          </span>
+          <span class="gtn-tag" id="gtn-tag">专剪专用提示</span>
+          <button type="button" id="btn-close-grandma-note" class="gtn-close" aria-label="收起外婆小纸条">
+            <span class="clay-ic clay-ic-xs" data-icon="close"></span>
+          </button>
+        </div>
+        <p class="gtn-body" id="gtn-body"></p>
+        <div class="gtn-actions">
+          <button type="button" id="btn-grandma-use-rec" class="gtn-rec-btn">
+            <span class="clay-ic clay-ic-xs" data-icon="sparkle"></span>
+            <span id="gtn-rec-label">改用推荐工具</span>
+          </button>
+          <button type="button" id="btn-grandma-open-tools-guide" class="gtn-learn-btn">五把剪刀图鉴</button>
+        </div>
+      </div>
+
+      <!-- 底部木质托盘：7 种绒花分类筛选条 + 花材库存 + 交付按钮 -->
+      <div class="studio-dock">
+        <div class="studio-tray-col">
+          <div class="supply-row"><div class="flower-cat-tabs" id="flower-cat-tabs" role="tablist" aria-label="花材五维分类筛选">
+            <button type="button" class="fcat-tab active" data-cat="all" role="tab" aria-selected="true">全部</button>
+            <button type="button" class="fcat-tab" data-cat="main" role="tab" aria-selected="false">主花</button>
+            <button type="button" class="fcat-tab" data-cat="line" role="tab" aria-selected="false">线条</button>
+            <button type="button" class="fcat-tab" data-cat="filler" role="tab" aria-selected="false">填充</button>
+            <button type="button" class="fcat-tab" data-cat="foliage" role="tab" aria-selected="false">配叶</button>
+            <button type="button" class="fcat-tab" data-cat="fruit" role="tab" aria-selected="false">果穗</button>
+          </div>
+          <div id="supply-shelf" aria-label="花纸、花壳与花瓶"></div></div><div class="flower-tray" id="flower-tray"></div>
+        </div>
+        <div class="studio-deliver-wrap">
+          <button type="button" id="btn-deliver" class="btn-warm deliver-btn">
+            <span class="clay-ic" data-icon="sparkle"></span>
+            <span id="deliver-btn-label">完成交付</span>
+          </button>
+          <div class="studio-sub-ops">
+            <button type="button" id="btn-collect-work" class="btn-mini-soft collect-mini-btn" title="把当前得意搭配永久收藏到我的作品集">
+              <span class="clay-ic clay-ic-xs" data-icon="pin"></span>
+              <span>收藏作品</span>
+            </button>
+            <button type="button" id="btn-back-lobby" class="btn-mini-soft">回前厅</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 视图 3：蜜桃湾 · 湖畔暖灯广场实景漫步（可偶遇居民闲聊 + 实景见证 3 阶段花祭建设！） ============ -->
+    <section id="plaza-view" class="plaza-view hidden" aria-label="蜜桃湾湖畔暖灯广场">
+      <div class="plaza-bg-wrap">
+        <img class="plaza-bg-img" src="assets/scene_plaza.jpg" alt="蜜桃湾湖畔暖灯广场毛绒实景" />
+        <div class="plaza-fireflies" id="plaza-fireflies" aria-hidden="true"></div>
+        <div class="plaza-fest-lights" aria-hidden="true">
+          <span class="pf-bulb b1"></span><span class="pf-bulb b2"></span><span class="pf-bulb b3"></span>
+          <span class="pf-bulb b4"></span><span class="pf-bulb b5"></span><span class="pf-bulb b6"></span>
+          <span class="pf-bulb b7"></span><span class="pf-bulb b8"></span>
+        </div>
+        <div class="plaza-fest-bunting" aria-hidden="true">
+          <span class="fb-flag f1"></span><span class="fb-flag f2"></span><span class="fb-flag f3"></span>
+          <span class="fb-flag f4"></span><span class="fb-flag f5"></span><span class="fb-flag f6"></span>
+        </div>
+        <div class="plaza-fest-arch" aria-hidden="true"></div>
+        <div class="plaza-lake-lanterns" id="plaza-lake-lanterns" aria-hidden="true"></div>
+      </div>
+
+      <div class="plaza-signpost">
+        <div class="plaza-sign-meta">
+          <span class="plaza-kicker">OAK TOWN LAKESIDE PLAZA</span>
+          <h2 id="plaza-stage-title">蜜桃湾 · 湖畔暖灯广场</h2>
+          <small id="plaza-stage-desc">暮色湖风拂过老橡树，在晨市赞助花祭筹备可让广场一步步点亮庆典灯火！</small>
+        </div>
+        <div class="plaza-nav-btns">
+          <button type="button" id="btn-plaza-market" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="basket"></span>
+            <span>去晨露花市</span>
+          </button>
+          <button type="button" id="btn-plaza-beach" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="wave"></span>
+            <span>去蜜桃海湾</span>
+          </button>
+          <button type="button" id="btn-plaza-back" class="btn-warm">
+            <span class="clay-ic clay-ic-sm" data-icon="home"></span>
+            <span>返回多灵球的花店</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="plaza-npc-stage" class="plaza-npc-stage" title="点一点和湖畔散步的居民聊天">
+        <div class="plaza-npc-figwrap">
+          <img id="plaza-npc-img" class="plaza-npc-img" src="assets/npc_01.webp" alt="湖畔散步居民" />
+          <canvas id="plaza-rig-canvas" class="npc-rig-canvas plaza-rig-canvas" aria-hidden="true"></canvas>
+        </div>
+        <div id="plaza-act-sign" class="npc-act-sign plaza-act-sign" aria-hidden="true"></div>
+        <span class="plaza-npc-tag" id="plaza-npc-tag">点我聊聊今天的湖风</span>
+      </div>
+
+      <div id="plaza-speech-card" class="speech-panel plaza-speech-card">
+        <div class="speech-nameplate">
+          <div class="nameplate-main">
+            <h2 id="plaza-npc-name">邮差少年 · 阿莫</h2>
+          </div>
+          <span class="order-chip" id="plaza-npc-mood">正在老橡树下整理信袋</span>
+        </div>
+        <div class="speech-dialogue-stage" id="plaza-dialogue-stage">
+          <p class="speech-text" id="plaza-dialogue"></p>
+          <div class="speech-pager" id="plaza-pager">
+            <span class="speech-step-dots" id="plaza-step-dots">1 / 2</span>
+            <span class="pager-next" id="plaza-next-hint">轻点继续 ▾</span>
+          </div>
+        </div>
+        <div class="plaza-wish-strip hidden" id="plaza-wish-strip" aria-label="选择湖灯心愿">
+          <span class="pw-label">择一句心愿放飞湖灯：</span>
+          <div class="pw-chips">
+            <button type="button" class="pw-chip" data-wish="愿花房常亮暖灯">愿花房常亮暖灯</button>
+            <button type="button" class="pw-chip" data-wish="愿蜜桃湾岁岁清欢">愿蜜桃湾岁岁清欢</button>
+            <button type="button" class="pw-chip" data-wish="愿每束花抵达心底">愿每束花抵达心底</button>
+            <button type="button" class="pw-chip" data-wish="愿今晚湖风温柔">愿今晚湖风温柔</button>
+          </div>
+        </div>
+        <div id="plaza-bond-bar" class="plaza-bond-bar"></div>
+        <div class="plaza-speech-actions">
+          <button type="button" id="btn-plaza-claim" class="btn-warm">
+            <span class="clay-ic clay-ic-sm" data-icon="shell"></span>
+            <span id="plaza-claim-label">收下今日湖畔灵感 (+25 贝壳)</span>
+          </button>
+          <button type="button" id="btn-plaza-gift" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="ribbon"></span>
+            <span id="plaza-gift-label">赠干花礼</span>
+          </button>
+          <button type="button" id="btn-plaza-lantern" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+            <span id="plaza-lantern-label">放飞暖心湖灯</span>
+          </button>
+          <button type="button" id="btn-plaza-return" class="btn-soft">回花房继续营业</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 全屏编辑风活态多灵球的花店主菜单（零白框卡片，纯手绘亚麻飘带菜单） ============ -->
+    <section id="title-screen" aria-label="多灵球的花店主菜单">
+      <img class="owner" src="assets/owner.webp" alt="花艺师多灵球"><div class="title-hero-col">
+        <div class="title-emblem">
+          <span class="title-kicker">
+            <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+            <span>PEACH BAY  ·  FLORIST</span>
+          </span>
+          <h1 class="title-logo">多灵球的花店</h1>
+          <div class="title-subtitle">蜜桃海边</div>
+          <div class="title-botanical-divider" id="title-botanical-divider" aria-hidden="true"></div>
+        </div>
+        <p class="title-epigraph" id="title-epigraph">我是多灵球。今天，想把花送给谁？</p>
+        <nav class="title-menu title-menu-list" aria-label="主菜单选项">
+          <button type="button" id="btn-title-continue" class="title-menu-btn title-menu-primary hidden">
+            <span class="title-btn-ic clay-ic" data-icon="lantern"></span>
+            <span class="title-btn-label">继续营业</span>
+            <span class="title-continue-meta" id="title-continue-meta">第 1 日 · 120 贝壳 · 见习</span>
+          </button>
+          <button type="button" id="btn-title-new" class="title-menu-btn title-menu-primary">
+            <span class="title-btn-ic clay-ic" data-icon="newLeaf"></span>
+            <span class="title-btn-label">开门营业</span>
+          </button>
+          <div id="title-confirm-bar" class="title-confirm-bar hidden" role="alert">
+            <p class="title-confirm-text">当前已有自动营业进度，开启新旅程将从第 1 日重新开始（不会影响 3 个手动存档槽位）。确定吗？</p>
+            <div class="title-confirm-actions">
+              <button type="button" id="btn-title-new-yes" class="title-confirm-yes">确定开启新旅程</button>
+              <button type="button" id="btn-title-new-no" class="title-confirm-no">先留着旧进度</button>
+            </div>
+          </div>
+          <button type="button" id="btn-title-saves" class="title-menu-btn">
+            <span class="title-btn-ic clay-ic" data-icon="save"></span>
+            <span class="title-btn-label">存档手账</span>
+          </button>
+          <button type="button" id="btn-title-free" class="title-menu-btn">
+            <span class="title-btn-ic clay-ic" data-icon="palette"></span>
+            <span class="title-btn-label">自由创作</span>
+          </button>
+          <button type="button" id="btn-title-settings" class="title-menu-btn">
+            <span class="title-btn-ic clay-ic" data-icon="gear"></span>
+            <span class="title-btn-label">游戏设置</span>
+          </button>
+        </nav>
+        <div class="title-footer-note"></div>
+      </div>
+    </section>
+
+    <!-- ============ 电影感每日章节幕布 ============ -->
+    <div id="day-curtain" class="hidden" role="dialog" aria-modal="true" aria-label="今日章节开篇">
+      <div class="day-curtain-inner"><img class="chapter-owner" src="assets/owner.webp" alt="多灵球">
+        <span class="day-curtain-chapter" id="curtain-chapter">第一章</span>
+        <h2 class="day-curtain-title" id="curtain-title">暖灯初亮</h2>
+        <div class="day-curtain-subtitle" id="curtain-subtitle">DAY 01 · 归乡第一日</div>
+        <p class="day-curtain-quote" id="curtain-quote">“人累到说不出话时，手会先替心找到出口。”</p>
+        <span class="day-curtain-hint">轻点任意处立即推门 · 即将开启今日暖灯</span>
+      </div>
+    </div>
+
+    <!-- ============ 视图 4：蜜桃湾 · 晨露花市广场（全屏可逛实景花市摊位 · 非弹窗！） ============ -->
+    <section id="market-view" class="town-scene-view market-scene-view hidden" aria-label="蜜桃湾晨露花市广场">
+      <div class="town-scene-bg-wrap">
+        <img class="town-scene-bg-img" src="assets/scene_market.jpg" alt="蜜桃湾晨露花市广场3D粘土实景" />
+      </div>
+
+      <!-- 顶部统一蜜桃湾木质路牌（自由往返四大实景场景！） -->
+      <div class="plaza-signpost market-signpost">
+        <div class="plaza-sign-meta">
+          <span class="plaza-kicker">MORNING GARDEN MARKET · 蜜桃湾晨露花市</span>
+          <h2>
+            <span class="clay-ic clay-ic-sm" data-icon="basket"></span>
+            <span>晨露花市广场 · 挑鲜花、置软装、筹花祭</span>
+          </h2>
+        </div>
+        <div class="plaza-nav-btns">
+          <span class="j-coins scene-coins-pill">
+            <span class="clay-ic clay-ic-sm" data-icon="shell"></span>
+            <span>贝壳罐 <strong id="mkt-coins">120</strong></span>
+          </span>
+          <button type="button" id="btn-mkt-beach" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="wave"></span>
+            <span>去蜜桃海湾</span>
+          </button>
+          <button type="button" id="btn-mkt-plaza" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+            <span>去湖畔广场</span>
+          </button>
+          <button type="button" id="btn-close-market" class="btn-warm">
+            <span class="clay-ic clay-ic-sm" data-icon="home"></span>
+            <span>返回多灵球的花店</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 挂在 3D 粘土实景花摊与中庭拱廊上的 3 块实景可点木质摊位牌！ -->
+      <div class="market-stall-signs" id="mkt-tabs" role="tablist" aria-label="花市实景摊位">
+        <button type="button" class="stall-sign mkt-tab active" data-mkt-tab="shop" role="tab" aria-selected="true">
+          <span class="stall-sign-rope" aria-hidden="true"></span>
+          <span class="clay-ic clay-ic-sm" data-icon="flower"></span>
+          <span class="stall-sign-txt">
+            <strong>左摊 · 鲜花与盲盒</strong>
+            <small>7 种绒花 &amp; 65 贝壳盲盒</small>
+          </span>
+        </button>
+        <button type="button" class="stall-sign mkt-tab" data-mkt-tab="festival" role="tab" aria-selected="false">
+          <span class="stall-sign-rope" aria-hidden="true"></span>
+          <span class="clay-ic clay-ic-sm" data-icon="sparkle"></span>
+          <span class="stall-sign-txt">
+            <strong>中庭 · 花祭筹备 <em id="mkt-fest-cnt">0/3</em></strong>
+            <small>点亮全镇第七日暖灯花祭</small>
+          </span>
+        </button>
+        <button type="button" class="stall-sign mkt-tab" data-mkt-tab="decor" role="tab" aria-selected="false">
+          <span class="stall-sign-rope" aria-hidden="true"></span>
+          <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+          <span class="stall-sign-txt">
+            <strong>右摊 · 名器与软装铺</strong>
+            <small>大厅软装 · 留声机 · 鎏金铲</small>
+          </span>
+        </button>
+      </div>
+
+      <!-- 下方通透原木花摊货架托盘（绝不遮挡上方阳光条纹篷布与石板花市全景！） -->
+      <div class="market-stall-tray">
+        <div id="mkt-panel-shop" class="mkt-panel">
+          <div class="mkt-blindbox-banner" id="mkt-blindbox-banner">
+            <div class="mbb-info">
+              <div class="mbb-title">
+                <span class="clay-ic clay-ic-sm" data-icon="sparkle"></span>
+                <strong>每日限量 · 花农晨露盲盒花篮</strong>
+                <span class="mbb-quota" id="mkt-blindbox-quota">今日剩余 2 / 2</span>
+              </div>
+              <p class="mbb-desc">65 贝壳随机取 4 枝，来自花篮里的七种绒花，可能抽到同一种。</p>
+            </div>
+            <button type="button" id="btn-buy-blindbox" class="btn-warm mbb-btn">
+              <span class="clay-ic clay-ic-sm" data-icon="shell"></span>
+              <span>65 贝壳开一篮</span>
+            </button>
+          </div>
+          <!-- 盲盒开篮 4 枝依次绽放仪式条 -->
+          <div class="mkt-blindbox-reveal hidden" id="mkt-blindbox-reveal" role="status">
+            <div class="mbbr-head">
+              <strong id="mbbr-summary">开篮大吉！</strong>
+              <button type="button" id="btn-close-bb-reveal" class="mbbr-close">收起</button>
+            </div>
+            <div class="mbbr-cards" id="mbbr-cards"></div>
+          </div>
+          <div class="mkt-flower-cat-tabs" id="mkt-flower-cat-tabs" role="tablist" aria-label="花市鲜花分类筛选">
+            <button type="button" class="mkt-cat-tab active" data-cat="all" role="tab" aria-selected="true">全部 7</button>
+            <button type="button" class="mkt-cat-tab" data-cat="main" role="tab" aria-selected="false">主花</button>
+            <button type="button" class="mkt-cat-tab" data-cat="line" role="tab" aria-selected="false">线条</button>
+            <button type="button" class="mkt-cat-tab" data-cat="filler" role="tab" aria-selected="false">填充</button>
+            <button type="button" class="mkt-cat-tab" data-cat="foliage" role="tab" aria-selected="false">配叶</button>
+            <button type="button" class="mkt-cat-tab" data-cat="fruit" role="tab" aria-selected="false">果穗</button>
+          </div>
+          <div class="mkt-flower-grid" id="mkt-flowers"></div>
+        </div>
+
+        <div id="mkt-panel-decor" class="mkt-panel hidden">
+          <div class="mkt-upgrade-list" id="mkt-upgrades"></div>
+        </div>
+
+        <div id="mkt-panel-festival" class="mkt-panel hidden">
+          <div class="fest-hero">
+            <div class="fest-hero-head">
+              <strong>蜜桃湾第七日 · 暖灯花祭共同筹备基金</strong>
+              <span class="fest-progress-pill" id="fest-progress-pill">已完成 0 / 3 阶段</span>
+            </div>
+            <p class="fest-hero-desc">外婆的花房无需交租——把赚来的贝壳投入小镇花祭吧！每完成一阶段立刻点亮大厅与湖畔实景庆典装饰、永久提升全店回礼！</p>
+          </div>
+          <div class="mkt-festival-list" id="mkt-festival-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 手写花语签 + 暖金火漆封蜡交付仪式 ============ -->
+    <div id="seal-modal" class="modal-backdrop hidden">
+      <div class="dayend-card seal-card">
+        <span class="j-kicker">FLORAL CARD &amp; WAX SEAL · 交付仪式</span>
+        <h2>附上一张花语小卡，盖上火漆印章</h2>
+        <p class="de-desc">挑选或写下一句祝福，将与所选色系的立体火漆印章一同印上你的 1080×1350 高清童话明信片。</p>
+
+        <div class="blessing-chips" id="blessing-chips">
+          <button type="button" class="bl-chip active" data-msg="愿今日微风温柔待你">愿今日微风温柔待你</button>
+          <button type="button" class="bl-chip" data-msg="把春天折进花壳里">把春天折进花壳里</button>
+          <button type="button" class="bl-chip" data-msg="一束鲜花，照亮一扇窗台">一束鲜花，照亮一扇窗台</button>
+          <button type="button" class="bl-chip" data-msg="见花如晤，岁岁清欢">见花如晤，岁岁清欢</button>
+          <button type="button" class="bl-chip" data-msg="愿每个清晨都飘着花香">愿每个清晨都飘着花香</button>
+          <button type="button" class="bl-chip" data-msg="献给蜜桃湾最温柔的你">献给蜜桃湾最温柔的你</button>
+        </div>
+
+        <input id="seal-blessing-input" class="collect-input" type="text" maxlength="24" value="愿今日微风温柔待你" placeholder="也可以自己写一句 24 字以内的祝福…" />
+
+        <div class="wax-picker">
+          <span class="wax-label">封蜡印色：</span>
+          <button type="button" class="wax-dot active" data-wax="burgundy" style="--w:#a93c48" title="复古酒红">酒红</button>
+          <button type="button" class="wax-dot" data-wax="gold" style="--w:#cfa04c" title="暖光香槟金">香槟金</button>
+          <button type="button" class="wax-dot" data-wax="sage" style="--w:#698d6e" title="森林雾绿">雾绿</button>
+          <button type="button" class="wax-dot" data-wax="rose" style="--w:#cf7d8a" title="烟粉玫瑰">烟粉</button>
+          <button type="button" class="wax-dot wax-luxury locked" data-wax="starlight" style="--w:#334a78" title="限定星空绀金（晨市珍藏鎏金火漆盒解锁）">星空金</button>
+          <button type="button" class="wax-dot wax-luxury locked" data-wax="sakura" style="--w:#e89bb0" title="限定樱粉烫金（晨市珍藏鎏金火漆盒解锁）">樱粉金</button>
+        </div>
+
+        <div class="seal-actions">
+          <button type="button" id="btn-stamp-seal" class="btn-warm stamp-btn">
+            <span class="clay-ic" data-icon="waxSeal"></span>
+            <span id="stamp-seal-label">盖上暖灯火漆印章，完成交付</span>
+          </button>
+          <div class="seal-sub-row">
+            <button type="button" id="btn-seal-skip" class="btn-mini-soft">跳过直接交付</button>
+            <button type="button" id="btn-seal-cancel" class="btn-mini-soft">继续微调花束</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 交付评分与高清童话明信片 ============ -->
+    <div id="result-modal" class="modal-backdrop hidden">
+      <div class="result-card">
+        <div class="result-left">
+          <img id="res-postcard-img" alt="毛绒瓶花明信片" />
+        </div>
+        <div class="result-right">
+          <div class="res-top">
+            <div>
+              <span class="j-kicker" id="res-title">童话花艺宗师</span>
+              <h2 id="res-who">邮差少年 · 阿莫 · 96分</h2>
+            </div>
+            <div class="res-grade" id="res-grade">S</div>
+          </div>
+          <p class="res-reply" id="res-reply"></p>
+          <div class="res-scores">
+            <div class="sc-box"><span>心意契合</span><strong id="sc-intent">40/40</strong></div>
+            <div class="sc-box"><span>高低层次</span><strong id="sc-comp">35/35</strong></div>
+            <div class="sc-box"><span>色彩和声</span><strong id="sc-harmony">25/25</strong></div>
+          </div>
+          <div class="res-notes" id="res-notes"></div>
+          <div class="res-earn">
+            <div>基础贝壳 <strong id="earn-base">+90 贝壳</strong></div>
+            <div>心意加赏 <strong id="earn-tip">+28 贝壳</strong></div>
+            <div class="res-total">共收 <strong id="earn-total">+118 贝壳</strong></div>
+          </div>
+          <button type="button" id="res-letter-teaser" class="res-letter-teaser hidden">
+            <span class="rlt-badge">
+              <span class="clay-ic clay-ic-xs" data-icon="mail"></span>
+              <span>新回信</span>
+            </span>
+            <span id="res-letter-text">已点亮镇灯！拆阅居民写给多灵球的花店的手写回信 →</span>
+          </button>
+          <div class="res-actions">
+            <div class="res-btn-row">
+              <button type="button" id="btn-share-wechat" class="btn-warm">
+                <span class="clay-ic" data-icon="mail"></span>
+                <span>生成分享海报</span>
+              </button>
+              <button type="button" id="btn-save-postcard" class="btn-soft">
+                <span class="clay-ic" data-icon="save"></span>
+                <span>下载明信片</span>
+              </button>
+            </div>
+            <div class="res-btn-row">
+              <button type="button" id="btn-star-latest" class="btn-soft">
+                <span class="clay-ic" data-icon="star"></span>
+                <span id="star-latest-label">收入精选集</span>
+              </button>
+              <button type="button" id="btn-next-step" class="btn-soft">迎接下一位小镇居民</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 视图 5：蜜桃海湾退潮海滩（直接在实景金色沙滩上挖贝壳与漂流瓶 · 非弹窗！） ============ -->
+    <section id="beach-view" class="town-scene-view beach-scene-view hidden" aria-label="蜜桃海湾退潮海滩">
+      <div class="town-scene-bg-wrap">
+        <img class="town-scene-bg-img" src="assets/scene_beach.jpg" alt="蜜桃海湾退潮海滩3D粘土实景" />
+        <div class="beach-water-glint" aria-hidden="true"></div>
+        <div class="beach-tide-wash" aria-hidden="true"></div>
+      </div>
+
+      <!-- 顶部统一蜜桃湾木质路牌 -->
+      <div class="plaza-signpost beach-signpost">
+        <div class="plaza-sign-meta">
+          <span class="plaza-kicker" id="beach-kicker">OAK RIVER COVE · 每日 6 铲退潮寻宝 · 直接点下方沙滩开挖</span>
+          <h2>
+            <span class="clay-ic clay-ic-sm" data-icon="wave"></span>
+            <span>蜜桃海湾退潮海滩</span>
+          </h2>
+          <small id="beach-haul-summary">本趟赶海收获：0 贝壳 · 0 枝野生鲜花</small>
+        </div>
+        <div class="plaza-nav-btns">
+          <span class="j-coins scene-coins-pill">
+            <span class="clay-ic clay-ic-sm" data-icon="shovel"></span>
+            <span>小木铲 <strong id="beach-digs">6 / 6</strong></span>
+          </span>
+          <button type="button" id="btn-beach-reset" class="btn-soft">
+            <span class="clay-ic clay-ic-xs" data-icon="shell"></span>
+            <span id="beach-reset-label">25 贝壳再赶一趟潮</span>
+          </button>
+          <button type="button" id="btn-beach-market" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="basket"></span>
+            <span>去晨露花市</span>
+          </button>
+          <button type="button" id="btn-beach-plaza" class="btn-soft">
+            <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+            <span>去湖畔广场</span>
+          </button>
+          <button type="button" id="btn-close-beach" class="btn-warm">
+            <span class="clay-ic clay-ic-sm" data-icon="home"></span>
+            <span>返回多灵球的花店</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 潮汐轻提示漂流木条 -->
+      <div class="beach-shore-banner">
+        <span class="bh-tip" id="beach-status-msg">轻点金色沙滩上的发光沙堆开挖！藏着发光贝壳、野生稀有网红花、漂流瓶与害羞小螃蟹～</span>
+        <span class="bh-double hidden" id="beach-double-badge">
+          <span class="clay-ic clay-ic-xs" data-icon="sparkle"></span>
+          <span>漂流瓶加持：下一铲奖励翻倍！</span>
+        </span>
+      </div>
+
+      <!-- 漂流瓶暖心手写纸条轻浮条（拔开漂流瓶时展开，轻点收起） -->
+      <div class="beach-bottle-note hidden" id="beach-bottle-note" role="status" title="轻点收起漂流瓶纸条">
+        <span class="clay-ic clay-ic-sm" data-icon="bottle"></span>
+        <div class="bbn-body">
+          <strong id="bbn-title">橡树河漂流瓶纸条</strong>
+          <p id="bbn-text"></p>
+        </div>
+      </div>
+
+      <!-- 直接铺在实景沙滩前景里的 12 处有机贝壳沙丘交互区（零白框！） -->
+      <div class="beach-sand-stage" id="beach-grid"></div>
+
+      <!-- 限时横跑出没的害羞粘土小螃蟹互动彩蛋！ -->
+      <button type="button" id="beach-roaming-crab" class="beach-roaming-crab hidden" title="快点捉住横跑的小螃蟹领贝壳与野生花！">
+        <span class="clay-ic clay-ic-lg" data-icon="crab"></span>
+        <span class="brc-tag">捉住它！+22</span>
+      </button>
+
+      <!-- 挥铲扬沙与浮动收获特效层 -->
+      <div class="beach-fx-layer" id="beach-fx-layer" aria-hidden="true"></div>
+    </section>
+
+    <!-- ============ 蜜桃湾午后奇遇二选一绘本牌 ============ -->
+    <div id="event-modal" class="modal-backdrop hidden">
+      <div class="dayend-card event-card">
+        <div class="ev-badge-icon" id="ev-icon"><span class="clay-ic clay-ic-lg" data-icon="basket"></span></div>
+        <span class="j-kicker" id="ev-kicker">MORNING CART · 蜜桃湾午后奇遇</span>
+        <h2 id="ev-title">晨露花农的惊喜特价花篮</h2>
+        <p class="de-desc ev-desc" id="ev-desc"></p>
+        <div class="ev-choices">
+          <button type="button" id="btn-event-a" class="btn-warm ev-choice-btn"></button>
+          <button type="button" id="btn-event-b" class="btn-soft ev-choice-btn"></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ v4 第 7 日暖灯花祭终章庆典与毕业纪念证书弹窗 ============ -->
+    <div id="finale-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="暖灯花祭盛典终章">
+      <div class="journal-card finale-card">
+        <div class="finale-glow-head">
+          <span class="j-kicker" id="finale-kicker">GRAND FINALE · DAY 07 蜜桃湾暖灯花祭</span>
+          <div class="finale-ending-badge hidden" id="finale-ending-badge"></div>
+          <h2 id="finale-title">暖灯花祭圆满点亮 · 蜜桃湾永远为你留一盏灯</h2>
+          <p class="finale-epilogue" id="finale-epilogue">七日归乡旅程圆满落幕！湖畔花拱下灯火通明，邮差少年阿莫、露露、布朗爷爷、薇薇安、诺亚、玛莎奶奶和店宠麦芽齐聚一堂，举杯致谢你用一束束花治愈了整座小镇。</p>
+        </div>
+
+        <div class="finale-cast-row" aria-label="蜜桃湾全员欢聚">
+          <div class="fc-member"><img src="assets/npc_01.webp" alt="阿莫" /><span>阿莫</span></div>
+          <div class="fc-member"><img src="assets/npc_02.webp" alt="露露" /><span>露露</span></div>
+          <div class="fc-member"><img src="assets/npc_03.webp" alt="布朗爷爷" /><span>布朗爷爷</span></div>
+          <div class="fc-member"><img src="assets/npc_04.webp" alt="薇薇安" /><span>薇薇安</span></div>
+          <div class="fc-member"><img src="assets/npc_05.webp" alt="玛莎奶奶" /><span>玛莎奶奶</span></div>
+          <div class="fc-member"><img src="assets/npc_06.webp" alt="诺亚" /><span>诺亚</span></div>
+          <div class="fc-member fc-cat"><img src="assets/shop_cat.webp" alt="麦芽" /><span>麦芽</span></div>
+        </div>
+
+        <div class="finale-stats-grid" id="finale-stats-grid">
+          <div class="fs-box"><span>手作鲜花</span><strong id="fn-bouquets">14 束</strong></div>
+          <div class="fs-box"><span>最高暖灯连胜</span><strong id="fn-streak">×3</strong></div>
+          <div class="fs-box"><span>秘传花语</span><strong id="fn-combos">1 / 8</strong></div>
+          <div class="fs-box"><span>故友信物</span><strong id="fn-keepsakes">6 / 6</strong></div>
+          <div class="fs-box"><span>荣誉勋章</span><strong id="fn-badges">6 / 12</strong></div>
+          <div class="fs-box"><span>花祭灯火</span><strong id="fn-festival">3 / 3</strong></div>
+        </div>
+
+        <div class="finale-actions">
+          <button type="button" id="btn-finale-cert" class="btn-warm">
+            <span class="clay-ic" data-icon="waxSeal"></span>
+            <span>生成毕业纪念证书（1080×1350 可保存）</span>
+          </button>
+          <button type="button" id="btn-finale-endless" class="btn-soft">
+            <span class="clay-ic" data-icon="lantern"></span>
+            <span id="finale-endless-label">踏入无尽自由花房模式</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 每日打烊手账 / 第 7 日暖灯花祭终章 ============ -->
+    <div id="dayend-modal" class="modal-backdrop hidden">
+      <div class="dayend-card">
+        <span class="j-kicker" id="de-kicker">DAY 01 · 晚风打烊</span>
+        <h2 id="de-title">今日多灵球的花店已打烊</h2>
+        <p class="de-desc" id="de-desc"></p>
+        <div class="de-stats">
+          <div class="de-box"><span>今日收入</span><strong id="de-earned">210 贝壳</strong></div>
+          <div class="de-box"><span>结余</span><strong id="de-coins">330 贝壳</strong></div>
+          <div class="de-box"><span>今日用花</span><strong id="de-album">2 / 14</strong></div>
+        </div>
+        <div class="shop-bill">
+          <div><span id="bill-qty"></span><b id="bill-cost"></b></div>
+          <div><span id="bill-rent"></span><b id="bill-rent-cost"></b></div>
+          <div id="bill-credit"></div>
+          <div class="bill-total"><span>结算后余额</span><b id="bill-balance"></b></div>
+          <details id="furnish"><summary>布置立体花台</summary><div id="shelf-shop"></div><small id="decor-paid"></small></details><details id="bill-more"><summary>用花明细 · 今年账本</summary><div id="bill-list"></div><p id="bill-year"></p></details>
+        </div>
+        <div id="de-festival-box" class="de-festival-box" aria-live="polite">
+          <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+          <span id="de-festival-text">暖灯花祭筹备进度：0 / 3 阶段 · 睡前可去晨市添置花房软装或赞助花祭</span>
+        </div>
+        <div id="de-recommend" class="de-recommend"></div>
+        <div class="de-actions">
+          <button type="button" id="btn-dayend-market" class="btn-soft">
+            <span class="clay-ic" data-icon="basket"></span>
+            <span>睡前去晨市补货升级</span>
+          </button>
+          <button type="button" id="btn-next-day" class="btn-warm">
+            <span class="clay-ic" data-icon="sun"></span>
+            <span id="next-day-label">开启下一日暖灯营业</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 侧面自愿学习栏：动态实景演示短视频 + 语音讲解 ============ -->
+    <aside id="guide-drawer" class="guide-drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <div>
+          <span class="j-kicker">VIDEO MINI-MASTERCLASS</span>
+          <h3>花艺美学演示短片</h3>
+        </div>
+        <button type="button" id="btn-close-guide" class="close-btn" title="收起演示短片" aria-label="收起演示短片">
+          <span class="clay-ic" data-icon="close"></span>
+        </button>
+      </div>
+
+      <div class="lesson-tabs" id="lesson-tabs">
+        <button type="button" class="l-tab active" data-lesson="0">01 三角</button>
+        <button type="button" class="l-tab" data-lesson="1">02 配色</button>
+        <button type="button" class="l-tab" data-lesson="2">03 打叶</button>
+        <button type="button" class="l-tab" data-lesson="3">04 比例</button>
+      </div>
+
+      <div class="tut-video-box">
+        <canvas id="tut-video-canvas"></canvas>
+        <div class="tut-video-controls">
+          <button type="button" id="btn-tut-play" class="tut-ctl-btn" title="暂停/播放">暂停</button>
+          <button type="button" id="btn-tut-replay" class="tut-ctl-btn" title="重播演示">重播</button>
+          <button type="button" id="btn-tut-voice" class="tut-ctl-btn voice-btn" title="开启/关闭温柔中文语音讲解">语音讲解</button>
+        </div>
+      </div>
+
+      <div class="drawer-scroll">
+        <div class="tut-caption-card">
+          <h4 id="tut-lesson-title">不等边三角骨架（天·人·地）</h4>
+          <p id="tut-lesson-mantra">先立最高主枝，再斜展侧枝，低处剪短聚焦点——告别一字排平！</p>
+          <button type="button" id="btn-apply-demo" class="btn-warm tut-apply-btn">
+            <span class="clay-ic" data-icon="sparkle"></span>
+            <span>一键按本课示范摆到台面</span>
+          </button>
+        </div>
+
+        <div class="practice-card">
+          <div class="practice-head">
+            <span>花艺师实操自检</span>
+            <strong id="practice-progress">0 / 4</strong>
+          </div>
+          <ul class="practice-list">
+            <li id="chk-0"><span class="chk-dot">○</span> 插满 3 枝以上立起骨架</li>
+            <li id="chk-1"><span class="chk-dot">○</span> 用「剪短」修出高低落差</li>
+            <li id="chk-2"><span class="chk-dot">○</span> 拖拽摆位、去叶或换层调层次</li>
+            <li id="chk-3"><span class="chk-dot">○</span> 体验「花壳」或完成交付</li>
+          </ul>
+        </div>
+
+        <button type="button" id="btn-drawer-open-encyclopedia" class="btn-soft drawer-encyclopedia-btn">
+          <span class="clay-ic clay-ic-xs" data-icon="lesson"></span>
+          <span>翻阅完整四章花艺百科图鉴</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ============ v9 花艺美学百科全书弹窗（四章交互式精品花艺图鉴） ============ -->
+    <div id="guide-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="多灵球的花店花艺美学课">
+      <div class="journal-card guide-modal-card">
+        <div class="journal-head guide-modal-head">
+          <div>
+            <span class="j-kicker">WARM LANTERN FLORISTRY ENCYCLOPEDIA · 外婆的精品花艺手账</span>
+            <h2>
+              <span class="clay-ic" data-icon="lesson"></span>
+              <span>花艺美学课 · 精品百科图鉴</span>
+            </h2>
+          </div>
+          <div class="j-head-right">
+            <button type="button" id="btn-guide-modal-video" class="btn-mini-soft guide-video-jump-btn" title="切换侧边动态插花演示短片">
+              <span class="clay-ic clay-ic-xs" data-icon="sparkle"></span>
+              <span>演示短片</span>
+            </button>
+            <button type="button" id="btn-close-guide-modal" class="close-btn" aria-label="关闭花艺美学课">
+              <span class="clay-ic" data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+        <div class="guide-modal-scroll">
+          <div id="florist-encyclopedia-mount" class="florist-encyclopedia-mount"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 蜜桃湾暖灯手账簿（真实缝线皮面双页展开绘本） ============ -->
+    <div id="story-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="蜜桃湾暖灯手账簿">
+      <div class="journal-card story-card open-book-cover">
+        <button type="button" id="btn-close-story" class="close-btn book-close-btn" aria-label="合上手账簿">
+          <span class="clay-ic" data-icon="close"></span>
+        </button>
+        <div class="book-spread">
+          <div class="book-page book-page-left">
+            <div class="book-page-head">
+              <span class="j-kicker">WARM LANTERN CHRONICLE · 借花传话治愈主线</span>
+              <h2>蜜桃湾暖灯手账簿</h2>
+            </div>
+
+            <div class="story-hero">
+              <p class="story-epigraph">“花艺从来不只是把花插进瓶子——它是替笨拙的人类说出爱、告别、勇气与原谅的魔法。” <small>—— 外婆留下的花房手账扉页</small></p>
+              <div class="lantern-track" id="lantern-track"></div>
+            </div>
+
+            <div class="book-left-foot">
+              <span class="j-coins">
+                <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+                <span>已点亮 <strong id="story-lit-cnt">0 / 14</strong> 份心意</span>
+              </span>
+              <button type="button" id="btn-replay-onboard" class="story-replay-btn btn-replay-onboard" title="重新开启无遮罩开店轻柔软引导">
+                <span class="clay-ic clay-ic-sm" data-icon="leaf"></span>
+                <span>轻柔引导</span>
+              </button>
+              <button type="button" id="btn-replay-finale" class="story-replay-btn hidden" title="重温第 7 日蜜桃湾暖灯花祭终章庆典与毕业证书">
+                <span class="clay-ic clay-ic-sm" data-icon="trophy"></span>
+                <span>重温终章</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="book-spine" aria-hidden="true"></div>
+
+          <div class="book-page book-page-right">
+            <div class="story-tabs" id="story-tabs" role="tablist">
+              <button type="button" class="story-tab active" data-story-tab="villagers" role="tab" aria-selected="true">
+                <span class="clay-ic clay-ic-sm" data-icon="mail"></span>
+                <span>居民回信</span>
+              </button>
+              <button type="button" class="story-tab" data-story-tab="diary" role="tab" aria-selected="false">
+                <span class="clay-ic clay-ic-sm" data-icon="diary"></span>
+                <span>手记</span>
+                <span id="diary-unlocked-cnt">1/7</span>
+              </button>
+              <button type="button" class="story-tab" data-story-tab="combos" role="tab" aria-selected="false">
+                <span class="clay-ic clay-ic-sm" data-icon="sparkle"></span>
+                <span>秘典</span>
+                <span id="combos-unlocked-cnt">0/8</span>
+              </button>
+              <button type="button" class="story-tab" data-story-tab="badges" role="tab" aria-selected="false">
+                <span class="clay-ic clay-ic-sm" data-icon="trophy"></span>
+                <span>勋章</span>
+                <span id="badges-unlocked-cnt">0/12</span>
+              </button>
+            </div>
+
+            <div class="story-chars-grid" id="story-chars-grid"></div>
+            <div class="story-diary-list hidden" id="story-diary-list">
+              <div id="story-mainline-timeline" class="story-mainline-timeline"></div>
+            </div>
+            <div class="story-combos-grid hidden" id="story-combos-grid"></div>
+            <div class="story-badges-wrap hidden" id="story-badges-wrap"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ v3 窗台粘土小花圃（亲手播种 · 浇水育苗 · 收获珍稀鲜花） ============ -->
+    <div id="planter-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="窗台粘土小花圃">
+      <div class="journal-card planter-card">
+        <div class="journal-head">
+          <div>
+            <span class="j-kicker">WINDOWSILL CLAY PLANTER · 窗台阳光育苗</span>
+            <h2>
+              <span class="clay-ic" data-icon="pot"></span>
+              <span>窗台粘土小花圃</span>
+            </h2>
+          </div>
+          <div class="j-head-right">
+            <span class="planter-weather-chip" id="planter-weather-chip">
+              <span class="clay-ic clay-ic-xs" data-icon="sun"></span>
+              <span id="planter-weather-note">晴窗晨露 · 浇水加速抽芽</span>
+            </span>
+            <span class="j-coins">
+              <span class="clay-ic clay-ic-xs" data-icon="shell"></span>
+              <strong id="planter-coins">120</strong>
+            </span>
+            <button type="button" id="btn-close-planter" class="close-btn" aria-label="关闭窗台小花圃">
+              <span class="clay-ic" data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+
+        <p class="planter-tip-bar" id="planter-tip-bar">在下方选一颗花种放进空花盆，用陶土水壶浇水即可一步步抽芽盛放；每完成一单营业还能再次浇水，雨天更会自动免浇水！</p>
+
+        <div class="planter-pots-grid" id="planter-pots-grid"></div>
+
+        <div class="planter-seed-drawer">
+          <div class="psd-head">
+            <span class="psd-title">
+              <span class="clay-ic clay-ic-xs" data-icon="leaf"></span>
+              <span>窗台花种布袋（点选花种后点击空花盆播种，或直接补充新种）</span>
+            </span>
+          </div>
+          <div class="planter-seed-list" id="planter-seed-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ v6 干花手作台（押花书签 · 香薰干花束 · 浮游永生花瓶 · 花祭花环） ============ -->
+    <div id="drycraft-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="干花手作台">
+      <div class="journal-card drycraft-card">
+        <div class="journal-head">
+          <div>
+            <span class="j-kicker">DRIED FLOWER ARTISAN BENCH · 暖灯压花与香薰工坊</span>
+            <h2>
+              <span class="clay-ic" data-icon="leaf"></span>
+              <span>干花手作台</span>
+            </h2>
+          </div>
+          <div class="j-head-right">
+            <span class="j-coins">
+              <span class="clay-ic clay-ic-xs" data-icon="shell"></span>
+              <strong id="drycraft-coins">120</strong>
+            </span>
+            <button type="button" id="btn-close-drycraft" class="close-btn" aria-label="关闭干花手作台">
+              <span class="clay-ic" data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+        <div id="drycraft-body" class="drycraft-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ v6 蜜桃湾神秘花语悬赏信（6 封诗意花语推理支线） ============ -->
+    <div id="mystery-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="蜜桃湾神秘花语悬赏信">
+      <div class="journal-card mystery-card">
+        <div class="journal-head">
+          <div>
+            <span class="j-kicker">OAK TOWN MYSTERY LETTERS · 神秘花语推理委托</span>
+            <h2>
+              <span class="clay-ic" data-icon="mail"></span>
+              <span>神秘花语悬赏信</span>
+            </h2>
+          </div>
+          <div class="j-head-right">
+            <span class="j-coins">
+              <span class="clay-ic clay-ic-xs" data-icon="shell"></span>
+              <strong id="mystery-coins">120</strong>
+            </span>
+            <button type="button" id="btn-close-mystery" class="close-btn" aria-label="关闭神秘悬赏信">
+              <span class="clay-ic" data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+        <div id="mystery-body" class="mystery-body"></div>
+      </div>
+    </div>
+
+    <!-- ============ 我的个人花艺作品集 ============ -->
+    <div id="album-modal" class="modal-backdrop hidden">
+      <div class="journal-card portfolio-card">
+        <div class="journal-head">
+          <div>
+            <span class="j-kicker">MY FLORAL PORTFOLIO · 自动永久保存</span>
+            <h2>
+              <span class="clay-ic" data-icon="gallery"></span>
+              <span>我的暖灯花艺作品集</span>
+            </h2>
+          </div>
+          <div class="j-head-right">
+            <div class="portfolio-tabs" id="portfolio-tabs">
+              <button type="button" class="p-tab active" data-filter="all">全部作品</button>
+              <button type="button" class="p-tab" data-filter="fav">
+                <span class="clay-ic clay-ic-xs" data-icon="star"></span>
+                <span>我的精选</span>
+              </button>
+            </div>
+            <button type="button" id="btn-close-album" class="close-btn" aria-label="关闭作品集">
+              <span class="clay-ic" data-icon="close"></span>
+            </button>
+          </div>
+        </div>
+        <div id="album-grid" class="album-grid"></div>
+      </div>
+    </div>
+
+    <!-- ============ 晒图海报分享面板 ============ -->
+    <div id="share-modal" class="modal-backdrop hidden">
+      <div class="journal-card share-card">
+        <div class="journal-head">
+          <div>
+            <span class="j-kicker">SHARE POSTCARD · 晒出你的花艺作品</span>
+            <h2>分享专属童话花艺海报</h2>
+          </div>
+          <button type="button" id="btn-close-share" class="close-btn" aria-label="关闭分享">
+            <span class="clay-ic" data-icon="close"></span>
+          </button>
+        </div>
+
+        <div class="share-split">
+          <div class="share-poster-wrap">
+            <img id="share-poster-img" class="share-poster-img" alt="多灵球的花店晒图海报" />
+            <div class="share-longpress-tip">手机端可直接<strong>长按上方海报</strong>保存或转发给好友</div>
+          </div>
+
+          <div class="share-right">
+            <div class="share-caption-box">
+              <label for="share-caption-text">专属配文（可自由编辑）：</label>
+              <textarea id="share-caption-text" class="share-textarea" rows="4"></textarea>
+            </div>
+
+            <div class="share-actions">
+              <button type="button" id="btn-share-native" class="btn-warm">
+                <span class="clay-ic" data-icon="mail"></span>
+                <span>一键调用系统分享</span>
+              </button>
+              <button type="button" id="btn-share-copy" class="btn-soft">
+                <span class="clay-ic" data-icon="clip"></span>
+                <span>复制配文与链接</span>
+              </button>
+              <button type="button" id="btn-share-download" class="btn-soft">
+                <span class="clay-ic" data-icon="save"></span>
+                <span>保存高清晒图海报 (PNG)</span>
+              </button>
+            </div>
+
+            <p class="share-hint">
+              <strong>小贴士</strong>：手机端点击「一键调用系统分享」可直接发送给好友；电脑端建议保存高清海报并复制文案分享。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 收藏作品起名手账签 ============ -->
+    <div id="collect-modal" class="modal-backdrop hidden">
+      <div class="dayend-card collect-card">
+        <span class="j-kicker">SAVE TO PORTFOLIO</span>
+        <h2>收藏这束得意之作</h2>
+        <p class="de-desc">给你的作品取个温柔的名字吧，将永久保存在「我的作品集」中，随时可下载明信片或 1:1 摆回插花台继续微调。</p>
+        <input id="collect-name-input" class="collect-input" type="text" maxlength="20" placeholder="例如：春日初恋、奶油午后…" />
+        <label class="collect-fav-check">
+          <input id="collect-fav-input" type="checkbox" checked />
+          <span>同时标记为「我的精选代表作」</span>
+        </label>
+        <div class="collect-actions">
+          <button type="button" id="btn-confirm-collect" class="btn-warm">
+            <span class="clay-ic" data-icon="pin"></span>
+            <span>收入我的作品集</span>
+          </button>
+          <button type="button" id="btn-cancel-collect" class="btn-soft">先不存啦</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 游戏设置面板（胡桃木与黄铜工坊控制板） ============ -->
+    <div id="settings-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="游戏设置">
+      <div class="journal-card settings-card">
+        <div class="journal-head">
+          <div>
+            <span class="j-kicker">ATELIER PREFERENCES · 声音与手账偏好</span>
+            <h2>
+              <span class="clay-ic" data-icon="gear"></span>
+              <span>游戏设置</span>
+            </h2>
+          </div>
+          <button type="button" id="btn-close-settings" class="close-btn" aria-label="关闭设置">
+            <span class="clay-ic" data-icon="close"></span>
+          </button>
+        </div>
+
+        <div class="preferences-scroll"><div class="settings-group">
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="soundOn"></span>
+                <span>八音盒背景音乐</span>
+              </span>
+              <small class="settings-sub">柔和 6/8 拍童话华尔兹配乐音量</small>
+            </div>
+            <div class="settings-control">
+              <input id="set-bgm-vol" class="clay-slider" type="range" min="0" max="100" step="1" value="75" aria-label="背景音乐音量" />
+              <span id="set-bgm-val" class="settings-val">75%</span>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="bell"></span>
+                <span>剪枝与互动音效</span>
+              </span>
+              <small class="settings-sub">风铃、花剪、喷雾、贝壳与翻书触感声</small>
+            </div>
+            <div class="settings-control">
+              <input id="set-sfx-vol" class="clay-slider" type="range" min="0" max="100" step="1" value="85" aria-label="互动音效音量" />
+              <span id="set-sfx-val" class="settings-val">85%</span>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="soundOn"></span>
+                <span>留声机背景曲目</span>
+              </span>
+              <small class="settings-sub" id="set-track-hint">在晨市安放「古董留声机」后可解锁全部 3 首治愈曲风</small>
+            </div>
+            <div class="settings-track-pills" id="set-bgm-tracks">
+              <button type="button" class="track-pill active" data-track="waltz">晴日华尔兹</button>
+              <button type="button" class="track-pill locked" data-track="lullaby">细雨摇篮曲</button>
+              <button type="button" class="track-pill locked" data-track="starlight">星空八音盒</button>
+            </div>
+          </div>
+
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="rain"></span>
+                <span>窗外天气环境音</span>
+              </span>
+              <small class="settings-sub">晴日林间鸟鸣与雨天暖灯敲窗白噪音</small>
+            </div>
+            <div class="settings-control">
+              <label class="clay-switch">
+                <input id="set-ambience" type="checkbox" checked />
+                <span class="clay-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="leaf"></span>
+                <span>开店轻柔软引导</span>
+              </span>
+              <small class="settings-sub">零遮罩、不打断操作的可选微光与顶部轻提示</small>
+            </div>
+            <div class="settings-control">
+              <label class="clay-switch">
+                <input id="set-soft-guide" type="checkbox" checked />
+                <span class="clay-switch-track"></span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- AAA 电影画质与沉浸引擎设置专区 -->
+        <div class="settings-group settings-aaa-group" id="settings-aaa-section">
+          <div class="settings-section-head">
+            <span class="clay-ic clay-ic-sm" data-icon="sparkle"></span>
+            <span>AAA 电影画质与沉浸引擎</span>
+          </div>
+
+          <div class="settings-row settings-row-quality">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="lantern"></span>
+                <span>画质渲染档位</span>
+              </span>
+              <small class="settings-sub">调节丁达尔光束、微粒密度与高分屏采样</small>
+            </div>
+            <div class="settings-track-pills" id="set-aaa-quality" role="group" aria-label="画质渲染档位">
+              <button type="button" class="track-pill active" data-quality="ultra">电影级</button>
+              <button type="button" class="track-pill" data-quality="high">高画质</button>
+              <button type="button" class="track-pill" data-quality="perf">流畅</button>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="compass"></span>
+                <span>2.5D 景深视差</span>
+              </span>
+              <small class="settings-sub">随目光与微风自然流动的立体微缩纵深</small>
+            </div>
+            <div class="settings-control">
+              <label class="clay-switch">
+                <input id="set-aaa-parallax" type="checkbox" checked />
+                <span class="clay-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="sun"></span>
+                <span>体积光与天气粒子</span>
+              </span>
+              <small class="settings-sub">暖金光晕、落瓣散景与窗景细雨氛围层</small>
+            </div>
+            <div class="settings-control">
+              <label class="clay-switch">
+                <input id="set-aaa-particles" type="checkbox" checked />
+                <span class="clay-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="waxSeal"></span>
+                <span>结单电影级火漆演出</span>
+              </span>
+              <small class="settings-sub">交付花束时展示聚光舞台、评分动画与浮雕盖印</small>
+            </div>
+            <div class="settings-control">
+              <label class="clay-switch">
+                <input id="set-aaa-ceremony" type="checkbox" checked />
+                <span class="clay-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="settings-row">
+            <div class="settings-label-wrap">
+              <span class="settings-label">
+                <span class="clay-ic clay-ic-sm" data-icon="soundOn"></span>
+                <span>场景多轨声景与角色拟声</span>
+              </span>
+              <small class="settings-sub">分场景无缝交叉声景、共振峰人声与呼噜拟真音</small>
+            </div>
+            <div class="settings-control">
+              <label class="clay-switch">
+                <input id="set-aaa-audio-dir" type="checkbox" checked />
+                <span class="clay-switch-track"></span>
+              </label>
+            </div>
+          </div>
+
+          <button type="button" id="btn-settings-photo" class="btn-soft settings-photo-btn">
+            <span class="clay-ic clay-ic-sm" data-icon="gallery"></span>
+            <span>进入静享赏花拍照模式 (P)</span>
+          </button>
+        </div>
+
+        <div class="settings-actions">
+          <div class="settings-actions-row">
+            <button type="button" id="btn-settings-saves" class="btn-soft">
+              <span class="clay-ic clay-ic-sm" data-icon="save"></span>
+              <span>存档手账 (3 槽位)</span>
+            </button>
+            <button type="button" id="btn-reset-guide" class="btn-soft">
+              <span class="clay-ic clay-ic-sm" data-icon="leaf"></span>
+              <span>重置软引导提示</span>
+            </button>
+          </div>
+          <button type="button" id="btn-return-title" class="btn-warm hidden">
+            <span class="clay-ic clay-ic-sm" data-icon="home"></span>
+            <span>保存并返回主菜单</span>
+          </button>
+        </div></div>
+      </div>
+    </div>
+
+    <!-- ============ 多灵球的花店存档手账（缝线皮革 3 槽位档案簿） ============ -->
+    <div id="save-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="存档管理">
+      <div class="journal-card save-card">
+        <div class="journal-head">
+          <div>
+            <span class="j-kicker">LANTERN LEDGER · 自动保存与 3 槽位独立档案</span>
+            <h2>
+              <span class="clay-ic" data-icon="save"></span>
+              <span>暖灯存档手账</span>
+            </h2>
+          </div>
+          <button type="button" id="btn-close-saves" class="close-btn" aria-label="关闭存档管理">
+            <span class="clay-ic" data-icon="close"></span>
+          </button>
+        </div>
+        <div id="save-slot-list" class="save-slot-list"></div>
+      </div>
+    </div>
+
+    <!-- ============ v7 暖灯主线互动剧场（绘本双人粘土演出 + 分支抉择） ============ -->
+    <div id="story-theater-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="暖灯主线互动剧场">
+      <div class="story-theater-frame" id="story-theater-body"></div>
+    </div>
+
+    <!-- ============ v8 AAA 电影级渲染层、宽银幕黑边、结单火漆典礼与静享拍照 HUD ============ -->
+    <canvas id="aaa-fx-canvas" class="aaa-fx-canvas" aria-hidden="true"></canvas>
+    <canvas id="aaa-transition-canvas" class="aaa-transition-canvas" aria-hidden="true"></canvas>
+    <div class="aaa-letterbox-bar top" aria-hidden="true"></div>
+    <div class="aaa-letterbox-bar bottom" aria-hidden="true"></div>
+    <div id="aaa-ceremony-overlay" class="aaa-ceremony-overlay hidden" role="dialog" aria-modal="true" aria-label="花束交付评级展示" aria-live="polite"></div>
+    <div id="aaa-photo-hud" class="aaa-photo-hud" role="toolbar" aria-label="静享赏花拍照控制栏">
+      <button type="button" id="btn-photo-letterbox" class="photo-hud-btn" aria-pressed="false" title="切换 2.39:1 宽银幕电影画幅">
+        <span class="clay-ic clay-ic-xs" data-icon="gallery"></span>
+        <span>画幅 2.39:1</span>
+      </button>
+      <button type="button" id="btn-photo-mood" class="photo-hud-btn" title="切换拍照模式氛围光影">
+        <span class="clay-ic clay-ic-xs" data-icon="sun"></span>
+        <span id="photo-mood-label">光影：自动</span>
+      </button>
+      <button type="button" id="btn-photo-capture" class="photo-hud-btn photo-hud-primary" title="合成并下载高清花房实景 PNG">
+        <span class="clay-ic clay-ic-xs" data-icon="save"></span>
+        <span>高清留影 PNG</span>
+      </button>
+      <button type="button" id="btn-photo-exit" class="photo-hud-btn photo-hud-exit" title="退出静享赏花拍照模式 (P / Esc)">
+        <span class="clay-ic clay-ic-xs" data-icon="close"></span>
+        <span>退出鉴赏</span>
+      </button>
+    </div>
+  </div>
+
+  <script src="src/audio.js"></script>
+  <script src="src/aaaAudioDirector.js"></script>
+  <script src="src/shopData.js"></script><script src="src/basket.js"></script><script src="src/visits.js"></script><script src="src/neighbors.js"></script><script src="src/roster.js"></script>
+  <script src="src/icons.js"></script>
+  <script src="src/floristCraft.js"></script>
+  <script src="src/floristEncyclopedia.js"></script>
+  <script src="src/aaaRenderer.js"></script>
+  <script src="src/aaaStudioPhysics.js"></script>
+  <script src="src/atelierCanvas.js"></script>
+  <script src="src/tutorialPlayer.js"></script>
+  <script src="src/onboarding.js"></script>
+  <script src="src/npcRig.js"></script>
+  <script src="src/npcActor.js"></script>
+  <script src="src/aaaCeremony.js"></script>
+  <script src="src/dryCraft.js"></script>
+  <script src="src/mysteryBoard.js"></script>
+  <script src="src/bondSystem.js"></script>
+  <script src="src/storyTheater.js"></script>
+  <script src="src/storyEchoes.js"></script>
+  <dialog id="checkout" aria-labelledby="payHint">
+  <div class="payScene">
+    <img id="payFlowers" alt="本单作品">
+    <div class="payGuest"><img id="payFace" alt=""><span id="payName"></span></div>
+    <button id="payPhone" aria-label="顾客手机付款码">
+      <small>贝壳付款码</small><canvas width="232" height="232" id="payCode"></canvas><small>蜜桃湾 · 贝壳钱包</small>
+    </button>
+    <button id="payDisplay" type="button" aria-expanded="false" aria-label="切换收益明细">
+      <span class="pos-glass" aria-live="polite">
+        <span id="payState"></span><strong id="payValue"></strong>
+        <span id="payProfit"></span><span id="payDetails"></span>
+        <span class="pos-more">明细 ›</span>
+      </span>
+    </button>
+    <button id="payGun" aria-label="拿起扫码枪"><img draggable="false" src="assets/scanner.webp" alt=""></button>
+    <footer><button id="payBack">返回修改</button><span id="payHint"></span><button id="payDone" hidden>递出花束</button></footer>
+  </div>
+</dialog>
+<script src="src/camera.js"></script><script src="src/checkout.js"></script>
+
+<link rel="stylesheet" href="morning.css"><link rel="stylesheet" href="basin.css"><script src="src/stemRack.js"></script><script src="src/basin.js"></script><link rel="stylesheet" href="toolbox.css"><script src="src/toolbox.js"></script><script src="src/morning.js"></script>
+<link rel="stylesheet" href="themes.css"><script src="src/themes.js?v=counter3"></script><script src="src/handtie.js"></script><script src="src/bayXR.js"></script><link rel="stylesheet" href="freeTable.css"><script src="src/three.min.js"></script><script src="src/cannon.min.js"></script><script src="src/spatialStand.js"></script><script src="src/freeTable.js"></script><script src="src/business.js"></script><link rel=stylesheet href=shopControls.css><script src=src/roomControls.js></script><script src=src/shopControls.js></script><script src="src/main.js"></script>
+<script>
+const railToggle = document.getElementById('vessel-peek');
+railToggle.onclick = () => {
+  const open = railToggle.getAttribute('aria-expanded') !== 'true';
+  railToggle.setAttribute('aria-expanded', String(open));
+  railToggle.textContent = open ? '收起花器 ◂' : '花器与包装 ▸';
+};
+</script><link rel="stylesheet" href="malt.css"><script src="src/malt.js"></script><link rel="stylesheet" href="embroidery.css"><link rel="stylesheet" href="palettes.css"><link rel="stylesheet" href="quiet.css">
+<dialog id="admire" aria-label="欣赏花束"><canvas width="820" height="820" aria-label="拖动旋转花束"></canvas><small></small><footer><button>再调整</button><button>收藏作品</button><button>去收款</button></footer></dialog>
+<script src="src/admire.js"></script><link rel="stylesheet" href="hosts.css?v=counter3"><script src="src/hosts.js"></script><script src="src/hostView.js?v=counter3"></script><style>
+#lobby-bond-pill,#deliv-sub-scores,#btn-open-story,#btn-side-guide-tab,#btn-lobby-market,#btn-dayend-market,#btn-tut-voice,#town-dot,#btn-drawer-open-encyclopedia,#speech-pager,#btn-deliv-open-letter,#de-festival-box,#de-recommend{display:none!important}
+body #top-bar #town-drawer{width: min(235px,85vw);min-height:0;height:auto;padding:20px 22px;--corner:36px}
+body #top-bar #town-drawer .town-item{font-size:16px;min-height:44px;padding:8px 10px}
+</style></body>
+</html>
